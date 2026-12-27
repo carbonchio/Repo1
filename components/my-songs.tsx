@@ -69,7 +69,7 @@ export function MySongs({ songs }: { songs: MySong[] }) {
       </div>
 
       {left > 0 && (
-        <form className="search" onSubmit={search}>
+        <form className="search panel" onSubmit={search}>
           <label>
             Titolo
             <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={200} autoComplete="off" />
@@ -95,18 +95,28 @@ export function MySongs({ songs }: { songs: MySong[] }) {
           </div>
         </form>
       )}
-      <p className="error" role="alert">{error}</p>
-      <p className="notice" role="status">{notice}</p>
+      <p className="error" role="alert">
+        {error}
+      </p>
+      <p className="notice" role="status">
+        {notice}
+      </p>
 
       {left > 0 && found && (
-        <section className="found" aria-label="Suggerimenti da YouTube">
+        <section className="found panel" aria-label="Suggerimenti da YouTube">
           <h2>{found.length ? "Quale di queste?" : "Nessun video trovato"}</h2>
           {found.length === 0 && <p>Prova con meno parole, oppure aggiungi la canzone senza video.</p>}
           <ul>
             {found.map((s) => (
               <li key={s.videoId}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`https://i.ytimg.com/vi/${s.videoId}/mqdefault.jpg`} alt="" width={128} height={72} loading="lazy" />
+                <img
+                  src={`https://i.ytimg.com/vi/${s.videoId}/mqdefault.jpg`}
+                  alt=""
+                  width={128}
+                  height={72}
+                  loading="lazy"
+                />
                 <div className="song-label">
                   <span className="song-title">{s.title}</span>
                   <span className="song-meta">{s.artist}</span>
@@ -124,7 +134,7 @@ export function MySongs({ songs }: { songs: MySong[] }) {
       )}
 
       {songs.length ? (
-        <ul className="mine-list">
+        <ul className="mine-list panel">
           {songs.map((s) => (
             <li key={s.id}>
               <SongLabel {...s} />
@@ -147,7 +157,7 @@ export function MySongs({ songs }: { songs: MySong[] }) {
           ))}
         </ul>
       ) : (
-        !found && <p className="empty">Non hai ancora proposto canzoni. Cerca la prima qui sopra.</p>
+        !found && <p className="empty panel">Non hai ancora proposto canzoni. Cerca la prima qui sopra.</p>
       )}
     </>
   );

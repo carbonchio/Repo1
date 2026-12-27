@@ -13,7 +13,10 @@ export function parseVideoTitle(videoTitle: string, channel: string): { title: s
   const noise =
     /\s*[([][^()[\]]*\b(official|video|audio|lyrics?|testo|remaster(ed)?|visuali[sz]er|hd|hq|4k|videoclip|ufficiale)\b[^()[\]]*[)\]]/gi;
   const clean = videoTitle.replace(noise, "").replace(/\s+/g, " ").trim() || videoTitle.trim();
-  const channelArtist = channel.replace(/\s+-\s+Topic$/, "").replace(/VEVO$/, "").trim();
+  const channelArtist = channel
+    .replace(/\s+-\s+Topic$/, "")
+    .replace(/VEVO$/, "")
+    .trim();
   if (/\s-\sTopic$/.test(channel)) return { title: clean, artist: channelArtist };
 
   const parts = clean.match(/^(.+?)\s+[-–—|]\s+(.+)$/);
@@ -43,7 +46,8 @@ export async function searchYouTube(
   if (cached.rowCount) return cached.rows[0].results;
 
   const key = process.env.YOUTUBE_API_KEY;
-  if (!key) throw new UserError("La ricerca su YouTube non è ancora configurata. Puoi aggiungere la canzone senza video.");
+  if (!key)
+    throw new UserError("La ricerca su YouTube non è ancora configurata. Puoi aggiungere la canzone senza video.");
 
   const url = new URL("https://www.googleapis.com/youtube/v3/search");
   url.search = new URLSearchParams({

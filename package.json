@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "@fontsource/barlow": "^6.0.1",
-    "@fontsource/barlow-condensed": "^6.0.1",
-    "@fontsource/covered-by-your-grace": "^6.0.0",
+    "@fontsource/old-standard-tt": "^6.0.1",
+    "@fontsource/sancreek": "^6.0.0",
     "next": "^16.5.3",
     "next-auth": "^4.24.15",
     "pg": "^8.23.1",

@@ -1,11 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import "@fontsource/barlow/400.css";
-import "@fontsource/barlow/600.css";
-import "@fontsource/barlow-condensed/600.css";
-import "@fontsource/covered-by-your-grace/400.css";
+import "@fontsource/sancreek/400.css";
+import "@fontsource/old-standard-tt/400.css";
+import "@fontsource/old-standard-tt/700.css";
+import "@fontsource/barlow/latin-400.css";
 import "./globals.css";
+import "./machine.css";
+import { Metals } from "@/components/metals";
+import { MotionSwitch } from "@/components/motion-switch";
 import { Nav } from "@/components/nav";
+import { SideGears } from "@/components/side-gears";
 import { getMember } from "@/lib/auth";
 
 export const metadata: Metadata = {
@@ -13,15 +17,18 @@ export const metadata: Metadata = {
   description: "Il gruppo sceglie la prossima canzone da suonare.",
   robots: { index: false },
 };
-export const viewport: Viewport = { themeColor: "#1d3b49" };
+export const viewport: Viewport = { themeColor: "#1a0f0a" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const member = await getMember();
   return (
     <html lang="it">
       <body>
+        <Metals />
+        <SideGears />
         {member && <Nav name={member.name} />}
         <main>{children}</main>
+        <MotionSwitch />
       </body>
     </html>
   );

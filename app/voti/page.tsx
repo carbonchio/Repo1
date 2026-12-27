@@ -19,7 +19,7 @@ export default async function VotesPage() {
       {songs.length ? (
         <Ballot songs={songs} />
       ) : (
-        <p className="empty">
+        <p className="empty panel">
           Non c’è ancora nessuna canzone da votare. <Link href="/canzoni">Proponi la prima</Link>.
         </p>
       )}

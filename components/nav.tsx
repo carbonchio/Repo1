@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
+import { Gear } from "./gear";
 
 const PAGES = [
   ["/", "Classifica"],
@@ -15,10 +16,14 @@ export function Nav({ name }: { name: string }) {
   return (
     <header className="bar">
       <div className="bar-inner">
-        <span className="logo">VoteTheSong</span>
+        <span className="logo">
+          <Gear teeth={12} metal="brass" />
+          VoteTheSong
+        </span>
         <nav aria-label="Pagine">
           {PAGES.map(([href, label]) => (
             <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+              <i className="bulb" aria-hidden />
               {label}
             </Link>
           ))}

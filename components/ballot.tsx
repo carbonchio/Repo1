@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { voteAction } from "@/app/actions";
 import { MAX_VOTE } from "@/lib/rules";
 import type { VotableSong } from "@/lib/store";
+import { Nixie } from "./nixie";
 import { SongLabel } from "./song-label";
 
 const VALUES = Array.from({ length: MAX_VOTE }, (_, i) => i + 1);
@@ -51,7 +52,7 @@ export function Ballot({ songs }: { songs: VotableSong[] }) {
         Hai votato <strong>{holder.size}</strong> canzoni su {votable}.
         {songs.length > MAX_VOTE && ` In elenco ce ne sono ${songs.length}: vota le ${MAX_VOTE} che preferisci.`}
       </p>
-      <ul className="ballot">
+      <ul className="ballot panel">
         {songs.map((song) => {
           const open = openId === song.id;
           return (
@@ -71,7 +72,7 @@ export function Ballot({ songs }: { songs: VotableSong[] }) {
                     setOpenId(open ? null : song.id);
                   }}
                 >
-                  {song.myVote ?? "Vota"}
+                  {song.myVote ? <Nixie value={song.myVote} /> : "Vota"}
                   <span className="sr">{song.myVote ? `, cambia il voto a ${song.title}` : ` ${song.title}`}</span>
                 </button>
               </div>
@@ -99,7 +100,10 @@ export function Ballot({ songs }: { songs: VotableSong[] }) {
                   </div>
                   <div className="picker-foot">
                     {holder.size > (song.myVote ? 1 : 0) && (
-                      <span>I voti grigi sono già su altre canzoni. Se ne scegli uno, le due canzoni si scambiano il voto.</span>
+                      <span>
+                        I tasti di rame sono già su altre canzoni. Se ne scegli uno, le due canzoni si scambiano il
+                        voto.
+                      </span>
                     )}
                     {song.myVote && (
                       <button type="button" className="quiet" disabled={pending} onClick={() => vote(song, null)}>

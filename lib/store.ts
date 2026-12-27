@@ -45,7 +45,8 @@ export async function addSong(pool: pg.Pool, userId: number, song: NewSong): Pro
   const title = song.title.trim();
   const artist = song.artist.trim();
   if (!title) throw new UserError("Scrivi il titolo della canzone.");
-  if (title.length > 200 || artist.length > 200) throw new UserError("Titolo o autore troppo lungo: massimo 200 caratteri.");
+  if (title.length > 200 || artist.length > 200)
+    throw new UserError("Titolo o autore troppo lungo: massimo 200 caratteri.");
 
   await transaction(pool, async (client) => {
     await lockUser(client, userId);

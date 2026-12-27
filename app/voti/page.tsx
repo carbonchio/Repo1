@@ -1,0 +1,28 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Ballot } from "@/components/ballot";
+import { requireMember } from "@/lib/auth";
+import { getPool } from "@/lib/db";
+import { listVotableSongs } from "@/lib/store";
+
+export const metadata: Metadata = { title: "I miei voti" };
+
+export default async function VotesPage() {
+  const member = await requireMember();
+  const songs = await listVotableSongs(getPool(), member.id);
+  return (
+    <>
+      <div className="head">
+        <h1>I miei voti</h1>
+        <p>Da 1 a 30: più alto è il voto, più vuoi suonarla. Ogni voto si usa una volta sola.</p>
+      </div>
+      {songs.length ? (
+        <Ballot songs={songs} />
+      ) : (
+        <p className="empty">
+          Non c’è ancora nessuna canzone da votare. <Link href="/canzoni">Proponi la prima</Link>.
+        </p>
+      )}
+    </>
+  );
+}

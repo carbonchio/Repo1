@@ -126,3 +126,30 @@ export async function getRanking(pool: pg.Pool): Promise<RankedSong[]> {
   );
   return rank(rows);
 }
+
+const MISTER_X = "mister-x@virtuale.invalid";
+export type MisterXChoices = { votes: (Song & { value: number })[]; votesAtRisk: number };
+
+/** Le canzoni votate da Mister X, dalla preferita in giù, e quanti voti del gruppo si perdono se cambia le sue. */
+export async function getMisterX(pool: pg.Pool): Promise<MisterXChoices | null> {
+  const { rows: found } = await pool.query("SELECT id FROM users WHERE email = $1", [MISTER_X]);
+  if (!found.length) return null;
+  const me = found[0].id;
+  const { rows: votes } = await pool.query(
+    `SELECT ${SONG}, v.value
+     FROM votes v JOIN songs s ON s.id = v.song_id JOIN users u ON u.id = s.added_by
+     WHERE v.user_id = $1 ORDER BY v.value DESC`,
+    [me],
+  );
+  const { rows: risk } = await pool.query(
+    `SELECT count(*)::int AS n FROM votes v JOIN songs s ON s.id = v.song_id
+     WHERE s.added_by = $1 AND v.user_id <> $1`,
+    [me],
+  );
+  return { votes, votesAtRisk: risk[0].n };
+}
+
+/** Mister X cambia le sue canzoni e rifà tutti i suoi voti. Il lavoro è in db/migrations/002_mister_x.sql. */
+export async function rechooseMisterX(pool: pg.Pool): Promise<void> {
+  await pool.query("SELECT mister_x_choose()");
+}

@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requireMember } from "@/lib/auth";
 import { getPool } from "@/lib/db";
 import { UserError } from "@/lib/rules";
-import { addSong, getRanking, removeSong, setVote, type RankedSong } from "@/lib/store";
+import { addSong, getRanking, rechooseMisterX, removeSong, setVote, type RankedSong } from "@/lib/store";
 import { searchYouTube, type Suggestion } from "@/lib/youtube";
 
 export type Result<T = null> = { ok: true; data: T } | { ok: false; message: string };
@@ -61,4 +61,13 @@ export async function voteAction(songId: number, value: number | null): Promise<
 export async function rankingAction(): Promise<Result<RankedSong[]>> {
   await requireMember();
   return attempt(() => getRanking(getPool()));
+}
+
+export async function misterXAction(): Promise<Result> {
+  await requireMember();
+  return attempt(async () => {
+    await rechooseMisterX(getPool());
+    revalidatePath("/voti");
+    return null;
+  });
 }

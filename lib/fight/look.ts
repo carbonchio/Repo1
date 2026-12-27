@@ -34,6 +34,23 @@ export const LOOKS: Record<Theme, Look> = {
     stage: "#cdeed6",
     confetti: ["#4f9a55", "#a02c45"],
     builds: {
+      misterx: {
+        coat: ["#2c3a3a", "#162021"],
+        sleeve: ["#3a4a48", "#1f2a2a"],
+        legs: ["#283030", "#141a1a"],
+        boots: ["#33261f", "#1b1310"],
+        cape: ["#263634", "#111b1b"],
+        aura: "#5fe0a0",
+        guitar: ["#4a2f5e", "#281737"],
+      },
+      cantante: {
+        hair: ["#7a4a24", "#4a2a12"],
+        coat: ["#a8672f", "#6b3d18"],
+        sleeve: ["#f1e4c3", "#bfa77a"],
+        legs: ["#4f6b35", "#2f431d"],
+        aura: "#ffe06a",
+        guitar: ["#8a5a30", "#543318"],
+      },
       chitarrista1: {
         coat: ["#2f7a4d", "#17472c"],
         sleeve: ["#f1e4c3", "#bfa77a"],
@@ -70,6 +87,25 @@ export const LOOKS: Record<Theme, Look> = {
     stage: "#dbe4ff",
     confetti: ["#ff6a30", "#2746ff"],
     builds: {
+      misterx: {
+        coat: ["#262c42", "#121627"],
+        sleeve: ["#343b56", "#1a1f34"],
+        legs: ["#202640", "#0f1324"],
+        boots: ["#1b2036", "#0c0f1d"],
+        cape: ["#232944", "#0e1224"],
+        aura: "#8a6bff",
+        guitar: ["#39425f", "#1b2138"],
+        blade: ["#8fe3ff", "#3f8dff"],
+      },
+      cantante: {
+        hair: ["#b5793a", "#74461c"],
+        coat: ["#1fae8f", "#0f6b58"],
+        sleeve: ["#eef1f6", "#9aa6bc"],
+        legs: ["#5b6788", "#363f5c"],
+        aura: "#4fe0b0",
+        guitar: ["#dfe6f0", "#8d99b5"],
+        blade: ["#eef1f6", "#8d99b5"],
+      },
       chitarrista1: {
         hair: ["#ff5b7f", "#b3224c"],
         coat: ["#ff6a30", "#b5380e"],
@@ -108,6 +144,24 @@ export const LOOKS: Record<Theme, Look> = {
     stage: "#fff2a8",
     confetti: ["#ff7fb2", "#4db8ff"],
     builds: {
+      misterx: {
+        coat: ["#2b2440", "#151024"],
+        sleeve: ["#3b3258", "#1e1832"],
+        legs: ["#251f38", "#120e1f"],
+        boots: ["#1d182d", "#0d0a17"],
+        cape: ["#2a2342", "#120d22"],
+        aura: "#a06bff",
+        guitar: ["#e2283c", "#97121f"],
+        blade: ["#ffe14a", "#f0a01e"],
+      },
+      cantante: {
+        hair: ["#6b4a2e", "#3f2a18"],
+        coat: ["#3fbf7f", "#1f8553"],
+        sleeve: ["#ffffff", "#c9d0e6"],
+        legs: ["#2f3a78", "#1b2350"],
+        aura: "#7be06a",
+        guitar: ["#fff7ea", "#c9b8b0"],
+      },
       chitarrista1: {
         hair: ["#ff7a2e", "#c9440f"],
         coat: ["#23233a", "#101020"],

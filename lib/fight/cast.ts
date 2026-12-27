@@ -3,7 +3,7 @@ import { Brush, INK, gearShape, lerp, polar, type Ctx, type Point } from "./draw
 import { LOOKS } from "./look";
 
 export type Face = "calm" | "angry" | "shout" | "hurt" | "smile" | "out";
-export type FighterId = "chitarrista1" | "bassista" | "chitarrista2";
+export type FighterId = "chitarrista1" | "bassista" | "chitarrista2" | "misterx" | "cantante";
 
 /** Angoli in gradi, assoluti: 0 in basso, 90 davanti, 180 in alto. */
 export type Pose = {
@@ -39,6 +39,8 @@ export type Build = {
   shoulder: number;
   waist: number;
   headSize: number;
+  /** Grandezza dei piedi: 1 è normale. */
+  foot: number;
 };
 
 export const CAST: Record<FighterId, Build> = {
@@ -64,6 +66,7 @@ export const CAST: Record<FighterId, Build> = {
     shoulder: 30,
     waist: 21,
     headSize: 1,
+    foot: 1,
   },
   bassista: {
     skin: ["#dca273", "#a56b45"],
@@ -87,6 +90,7 @@ export const CAST: Record<FighterId, Build> = {
     shoulder: 56,
     waist: 40,
     headSize: 0.98,
+    foot: 1,
   },
   chitarrista2: {
     skin: ["#f6dccb", "#d4a393"],
@@ -110,6 +114,57 @@ export const CAST: Record<FighterId, Build> = {
     shoulder: 27,
     waist: 18,
     headSize: 0.96,
+    foot: 1,
+  },
+  // Il batterista: cappuccio e mantello scuri, il volto non si vede mai.
+  misterx: {
+    skin: ["#17121c", "#0b080e"],
+    hair: ["#17121c", "#0b080e"],
+    coat: ["#3b3340", "#211b26"],
+    sleeve: ["#4a4150", "#2a232f"],
+    legs: ["#302a36", "#1a161f"],
+    boots: ["#28222c", "#141017"],
+    guitar: ["#5b2530", "#32121a"],
+    blade: ["#d9a849", "#8f5f20"],
+    cape: ["#352d3d", "#1b1621"],
+    eye: "#000000",
+    aura: "#a45ce0",
+    torso: 98,
+    thigh: 88,
+    shin: 90,
+    upper: 58,
+    fore: 58,
+    arm: 24,
+    leg: 32,
+    shoulder: 36,
+    waist: 25,
+    headSize: 1.04,
+    foot: 1,
+  },
+  // Il cantante: un adolescente scalzo, con piedi enormi e pelosi.
+  cantante: {
+    skin: ["#f7cfa6", "#d9986f"],
+    hair: ["#8a5228", "#552e14"],
+    coat: ["#3f7f78", "#235049"],
+    sleeve: ["#efe0c0", "#bda67c"],
+    legs: ["#7a5a3a", "#4d3621"],
+    boots: ["#f7cfa6", "#d9986f"],
+    guitar: ["#8b7f74", "#554b43"],
+    blade: ["#e9e4da", "#9c9690"],
+    cape: ["#6d2f7a", "#421a4c"],
+    eye: "#4a8fd0",
+    aura: "#8fdc5a",
+    torso: 74,
+    thigh: 62,
+    shin: 64,
+    upper: 46,
+    fore: 46,
+    arm: 16,
+    leg: 24,
+    shoulder: 23,
+    waist: 16,
+    headSize: 1,
+    foot: 2.5,
   },
 };
 export const FIGHTERS = Object.keys(CAST) as FighterId[];
@@ -193,8 +248,19 @@ export function drawHead(
   const c = dressed(id, theme);
   const { metal, accent } = LOOKS[theme];
   const man = id === "bassista";
+  if (id === "misterx") return hood(b, c, metal, accent, wind);
 
-  if (id === "chitarrista1") {
+  if (id === "cantante") {
+    b.locks(
+      [
+        [-14, -34, -58, -40, -30, -12],
+        [-26, -20, -62, -4, -30, 6],
+        [-28, -4, -54, 30, -20, 20],
+      ],
+      ...c.hair,
+      wind,
+    );
+  } else if (id === "chitarrista1") {
     b.locks(
       [
         [-10, -34, -74, -58, -30, -14],
@@ -296,6 +362,34 @@ export function drawHead(
     else if (theme === "fantasy") wizardHat(b, c.cape, metal, accent);
     else if (theme === "scifi") helmet(b, metal, accent);
     else catEars(b, c.guitar, accent);
+  } else if (id === "cantante") {
+    if (!flat)
+      for (const [x, y] of [
+        [-7, 17],
+        [-2, 21],
+        [4, 17],
+        [25, 19],
+        [30, 16],
+      ])
+        b.circle(x, y, 1.5, "#c07a4c", undefined, 0);
+    b.locks(
+      [
+        [-34, -16, -42, 14, -22, -26],
+        [-28, -28, -20, 2, -6, -36],
+        [-10, -36, 14, -2, 12, -38],
+        [6, -38, 36, -4, 30, -30],
+        [20, -36, 48, -8, 36, -18],
+        [-32, -18, -54, -46, -8, -38],
+        [-22, -32, -22, -70, 10, -40],
+        [0, -40, 22, -72, 32, -30],
+      ],
+      ...c.hair,
+      wind,
+    );
+    if (theme === "steampunk") newsCap(b, metal);
+    else if (theme === "fantasy") leaves(b, c, accent);
+    else if (theme === "scifi") antennas(b, metal, accent);
+    else star(b, metal);
   } else {
     // Barba piena, a punte, con i baffi sopra
     b.locks(
@@ -332,6 +426,74 @@ export function drawHead(
 }
 
 type Pair = [string, string];
+
+/** Cappuccio a punta con dentro soltanto il buio. */
+function hood(b: Brush, c: Build, metal: Pair, accent: Pair, wind: number) {
+  const tip = Math.sin(wind * 0.8) * 5;
+  b.cel(
+    new Path2D(
+      `M-36 46Q-58 4 -46 -36Q-50 -62 ${-84 + tip} ${-74 + tip}Q-36 -92 6 -66Q42 -46 45 -4Q46 28 34 46Q0 58 -36 46Z`,
+    ),
+    ...c.cape,
+    12,
+    -7,
+  );
+  const opening = "M-8 40Q-24 2 -4 -32Q14 -50 32 -28Q46 6 32 40Q12 50 -8 40Z";
+  b.stroke(opening, INK, 11);
+  b.stroke(opening, metal[1], 5.5);
+  b.fill(opening, "#050308");
+  if (!b.flat) b.stroke("M-26 -34Q-34 -4 -24 34M-44 -44Q-20 -66 6 -56", c.cape[1], 3.5);
+  // Fermaglio del mantello
+  b.circle(12, 50, 10, ...metal, b.line * 0.8);
+  b.circle(12, 50, 4.5, ...accent, b.line * 0.5);
+}
+
+function newsCap(b: Brush, metal: Pair) {
+  // Berretto da strillone, portato all'indietro
+  b.cel(new Path2D("M-40 -20Q-62 -52 -22 -66Q22 -78 34 -40Q0 -46 -40 -20Z"), "#7c5a3c", "#4b331f", 9, -5);
+  b.stroke("M-38 -21Q-4 -46 33 -40", INK, 11);
+  b.stroke("M-38 -21Q-4 -46 33 -40", "#4b331f", 6);
+  b.circle(-8, -68, 4.5, ...metal, b.line * 0.6);
+}
+
+function leaves(b: Brush, c: Build, accent: Pair) {
+  // Orecchio a punta e coroncina di foglie
+  b.cel(new Path2D("M-30 8Q-46 -2 -56 -18Q-50 8 -34 17Z"), ...c.skin, 4, -3);
+  b.stroke("M-37 -22Q0 -42 37 -24", "#4a7a35", 5);
+  for (const [x, y, a] of [
+    [-30, -27, -0.9],
+    [-12, -33, -0.3],
+    [8, -34, 0.2],
+    [26, -30, 0.8],
+  ]) {
+    b.ctx.save();
+    b.ctx.translate(x, y);
+    b.ctx.rotate(a);
+    b.cel(new Path2D("M0 4Q-9 -7 0 -19Q9 -7 0 4Z"), ...accent, 3, -2, b.line * 0.6);
+    b.ctx.restore();
+  }
+}
+
+function antennas(b: Brush, metal: Pair, accent: Pair) {
+  // Cerchietto con due antenne
+  b.stroke("M-18 -46L-30 -84M14 -48L24 -86", INK, 7);
+  b.stroke("M-18 -46L-30 -84M14 -48L24 -86", metal[1], 3);
+  b.circle(-30, -86, 7, ...accent, b.line * 0.7);
+  b.circle(24, -88, 7, ...accent, b.line * 0.7);
+  b.stroke("M-37 -14Q-30 -46 0 -47Q30 -46 38 -18", INK, 11);
+  b.stroke("M-37 -14Q-30 -46 0 -47Q30 -46 38 -18", metal[0], 6);
+}
+
+function star(b: Brush, metal: Pair) {
+  // Molletta a stella
+  b.cel(
+    new Path2D("M-20 -44L-15 -32L-2 -31L-12 -22L-8 -10L-20 -17L-32 -10L-28 -22L-38 -31L-25 -32Z"),
+    ...metal,
+    4,
+    -3,
+    b.line * 0.7,
+  );
+}
 
 function topHat(b: Brush, metal: Pair, accent: Pair) {
   const { ctx, line } = b;
@@ -527,6 +689,31 @@ function drawWeapon(b: Brush, id: FighterId, glow: number, theme: Theme) {
     b.stroke("M-16 156H16", "#1c0e06", 13);
     b.stroke("M-19 194H19", "#fff0bd", 8);
     strings(4, 4.4, 194);
+  } else if (id === "misterx") {
+    // Rullante-martello: una bacchetta gigante infilata in un tamburo
+    b.limb([0, -58], [0, 206], 11, 15, "#c99a5c", "#85592a");
+    b.cel(new Path2D("M-10 204Q-13 226 0 234Q13 226 10 204Z"), "#e3bd84", "#9a6c38", 4, -3);
+    b.cel(new Path2D("M-54 108H54V182H-54Z"), ...c.guitar, 14, -10);
+    for (const x of [-34, 0, 34]) {
+      b.stroke(`M${x} 116V174`, INK, 7);
+      b.stroke(`M${x} 116V174`, metal[0], 3.4);
+    }
+    // Le due pelli, strette dai cerchi
+    b.cel(new Path2D("M-54 104Q-68 145 -54 186Q-44 145 -54 104Z"), "#f3ead8", "#bdb09a", 4, -3);
+    b.cel(new Path2D("M54 104Q68 145 54 186Q44 145 54 104Z"), "#f3ead8", "#bdb09a", 4, -3);
+    b.stroke("M-52 108H52M-52 182H52", INK, 10);
+    b.stroke("M-52 108H52M-52 182H52", metal[0], 5.5);
+  } else if (id === "cantante") {
+    // Asta del microfono, usata come una lancia
+    b.stroke("M0 -70L-26 -92M0 -70L26 -92M0 -70V-98", INK, 11);
+    b.stroke("M0 -70L-26 -92M0 -70L26 -92M0 -70V-98", metal[1], 6);
+    b.limb([0, -72], [0, 160], 9, 9, ...c.guitar);
+    b.limb([0, 40], [0, 62], 15, 15, ...metal, b.line * 0.8);
+    b.limb([0, 146], [0, 182], 17, 25, "#2c2630", "#17131a");
+    b.circle(0, 204, 25, ...c.blade);
+    b.stroke("M-23 196H23M-23 212H23M-9 182V226M9 182V226", c.blade[1], 2.4);
+    b.stroke("M-24 190Q0 182 24 190", INK, 9);
+    b.stroke("M-24 190Q0 182 24 190", accent[0], 5);
   } else {
     // Chitarra a freccia con le punte affilate
     b.cel(new Path2D("M-34 160L-74 226L-24 178ZM34 160L74 226L24 178Z"), ...c.blade, 7, -3);
@@ -561,6 +748,35 @@ function drawWeapon(b: Brush, id: FighterId, glow: number, theme: Theme) {
 
 /* ---------- Corpo ---------- */
 
+/** Piede scalzo, enorme e peloso: la caviglia è nell'origine e la pianta 30 unità più in basso. */
+function hairyFoot(b: Brush, c: Build, wind: number) {
+  b.cel(new Path2D("M-13 -12Q-34 6 -30 24Q-28 31 -14 30H72Q94 30 92 16Q88 4 64 0Q32 -4 13 -14Z"), ...c.skin, 7, -7);
+  // Dita, dall'alluce al mignolo
+  for (const [x, y, r] of [
+    [48, 22, 7],
+    [59, 21, 8],
+    [70, 20, 9],
+    [84, 17, 13],
+  ]) {
+    b.circle(x, y, r, ...c.skin, b.line * 0.7);
+    if (!b.flat) b.fill(`M${x} ${y - r * 0.6}Q${x + r * 0.9} ${y - r * 0.6} ${x + r * 0.7} ${y + r * 0.2}Z`, "#fff1df");
+  }
+  b.locks(
+    [
+      [-16, -10, -34, 10, -14, 4],
+      [-14, -14, -18, 20, 0, 0],
+      [-6, -14, 8, 22, 14, -6],
+      [4, -14, 32, 18, 28, -5],
+      [16, -10, 50, 14, 42, -3],
+      [32, -7, 66, 10, 56, -1],
+      [50, -4, 82, -4, 66, 3],
+    ],
+    ...c.hair,
+    wind,
+    b.line * 0.7,
+  );
+}
+
 export type Draw = {
   face: Face;
   wind: number;
@@ -581,7 +797,7 @@ export function drawFighter(ctx: Ctx, id: FighterId, pose: Pose, opt: Draw) {
 
   const knees = [pose.legF, pose.legB].map(([a]) => polar([0, 0], a, c.thigh));
   const feet = [pose.legF, pose.legB].map(([, s], i) => polar(knees[i], s, c.shin));
-  const hipY = -Math.max(feet[0][1], feet[1][1]) - 10;
+  const hipY = -Math.max(feet[0][1], feet[1][1]) - 12 * c.foot + 2;
 
   ctx.save();
   ctx.translate(0, hipY);
@@ -616,6 +832,17 @@ export function drawFighter(ctx: Ctx, id: FighterId, pose: Pose, opt: Draw) {
       b.limb(cuff, hand, c.arm * 1.15, c.arm * 1.15, ...metal, b.line * 0.8);
       const tip = polar(hand, f, 7);
       b.circle(tip[0], tip[1], c.arm * 0.5, ...(id === "chitarrista2" ? gloves : c.skin));
+      if (id === "misterx" && s === sB) {
+        // Un piatto della batteria fa da scudo
+        ctx.save();
+        ctx.translate(...tip);
+        ctx.rotate(-0.25);
+        ctx.scale(0.42, 1);
+        b.circle(0, 0, 50, ...c.blade);
+        b.circle(0, 0, 34, c.blade[0], undefined, 2);
+        b.circle(0, 0, 14, ...c.blade, 3);
+        ctx.restore();
+      }
     }
     return hand;
   };
@@ -624,10 +851,16 @@ export function drawFighter(ctx: Ctx, id: FighterId, pose: Pose, opt: Draw) {
     b.limb([i ? 7 : -7, 0], knees[i], c.leg * 1.2, c.leg * 0.86, ...c.legs);
     b.limb(knees[i], feet[i], c.leg * 0.84, c.leg * 0.6, ...c.boots);
     const cuff = polar(knees[i], angles[1], c.shin * 0.2);
-    b.limb(polar(knees[i], angles[1], 4), cuff, c.leg, c.leg, ...metal, b.line * 0.8);
+    const hem = id === "cantante" ? c.legs : metal;
+    b.limb(polar(knees[i], angles[1], 4), cuff, c.leg, c.leg, ...hem, b.line * 0.8);
     ctx.save();
     ctx.translate(...feet[i]);
     ctx.rotate((-angles[1] * Math.PI) / 180 / 1.6);
+    if (id === "cantante") {
+      hairyFoot(b, c, opt.wind + i);
+      ctx.restore();
+      return;
+    }
     b.cel(
       new Path2D(
         `M${-c.leg * 0.42} ${-c.leg * 0.3}L${c.leg * 0.35} ${-c.leg * 0.3}Q${c.leg * 1.05} 0 ${c.leg * 1.1} 12H${-c.leg * 0.45}Z`,
@@ -652,16 +885,18 @@ export function drawFighter(ctx: Ctx, id: FighterId, pose: Pose, opt: Draw) {
     p.closePath();
     return p;
   };
-  if (id === "chitarrista2" && (theme === "steampunk" || theme === "fantasy")) {
+  if (id === "misterx" || (id === "chitarrista2" && (theme === "steampunk" || theme === "fantasy"))) {
     const cape = new Path2D();
     cape.moveTo(sF[0] - 6, sF[1] - 12);
-    cape.quadraticCurveTo(-60 + pull * 0.7, -30, -84 + pull * 1.7 + sway, 104);
-    cape.lineTo(-52 + pull * 1.5 + sway, 90);
-    cape.lineTo(-24 + pull * 1.3 + sway, 112);
+    const long = id === "misterx" ? 1.3 : 1;
+    cape.quadraticCurveTo(-60 * long + pull * 0.7, -30, -84 * long + pull * 1.7 + sway, 104 * long);
+    cape.lineTo(-52 * long + pull * 1.5 + sway, 90 * long);
+    cape.lineTo(-24 + pull * 1.3 + sway, 112 * long);
     cape.quadraticCurveTo(8, 10, sB[0], sB[1] - 10);
     cape.closePath();
     b.cel(cape, ...c.cape, 16, -8);
-  } else if (id !== "bassista") b.cel(tails(108, 54, 1.4), ...c.coat, 12, -8);
+  } else if (id === "cantante") b.cel(tails(30, 24, 0.4), ...c.coat, 6, -4);
+  else if (id !== "bassista") b.cel(tails(108, 54, 1.4), ...c.coat, 12, -8);
 
   if (id === "bassista" && theme === "fantasy") {
     // Scudo rotondo sulla schiena
@@ -736,6 +971,12 @@ export function drawFighter(ctx: Ctx, id: FighterId, pose: Pose, opt: Draw) {
       b.fill(front, theme === "steampunk" ? "#caa050" : metal[0]);
       b.fill(`M${S * 0.2} ${-T - 6}L${S * 0.7} ${-T - 6}L${S * 0.5} ${-T + 34}Z`, "#fffaf0");
       b.fill(`M${S * 0.36} ${-T + 4}l8 5l-6 22l-7 -21Z`, c.cape[0]);
+    } else if (id === "misterx") {
+      b.fill(front, c.legs[0]);
+      b.stroke(`M${W * 0.1} -52H${W + 8}M${W * 0.1} -36H${W + 8}M${W * 0.1} -20H${W + 8}`, metal[1], 4);
+    } else if (id === "cantante") {
+      // Maglietta con un fulmine
+      b.fill(`M${S * 0.4} ${-T + 14}l-14 26h10l-7 22l22 -30h-11l9 -18Z`, accent[0]);
     } else {
       b.fill(front, "#d8c49a");
       b.stroke(`M${-S * 0.5} ${-T}L${W} -8M${S * 0.8} ${-T}L${-W * 0.3} -8`, "#43250f", 11);
@@ -747,6 +988,22 @@ export function drawFighter(ctx: Ctx, id: FighterId, pose: Pose, opt: Draw) {
   b.limb([-W, 0], [W, 0], 14, 14, "#6b3f20", "#40230f");
   b.circle(W * 0.45, 0, 9, ...accent, b.line * 0.7);
   ctx.restore();
+
+  if (id === "misterx") {
+    // Il mantello si chiude sulle spalle
+    ctx.save();
+    ctx.translate(...neck);
+    ctx.rotate((pose.lean * Math.PI) / 180);
+    b.cel(
+      new Path2D(
+        `M${-S - 12} 44Q${-S - 8} -4 0 -12Q${S + 6} -4 ${S + 12} 38Q${S * 0.4} 26 6 42Q${-S * 0.5} 28 ${-S - 12} 44Z`,
+      ),
+      ...c.cape,
+      9,
+      -6,
+    );
+    ctx.restore();
+  }
 
   // Testa
   ctx.save();

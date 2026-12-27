@@ -9,10 +9,10 @@ import { SKIES, drawGround, drawScenery } from "./places";
  * Il vincitore è il personaggio legato alla prima canzone in classifica.
  */
 export type FightCast = {
-  /** Personaggi nell'ordine: vincitore, secondo, terzo. */
-  roles: [FighterId, FighterId, FighterId];
-  /** Canzone di ogni ruolo; vuota se in classifica ce ne sono meno di tre. */
-  songs: [string, string, string];
+  /** Tutti e cinque i personaggi, dal vincitore al quinto. */
+  roles: FighterId[];
+  /** Canzone di ogni ruolo; vuota se in classifica ce ne sono meno di cinque. */
+  songs: string[];
   /** Tutte le canzoni al primo posto: più di una in caso di parità. */
   winners: string[];
   seed: number;
@@ -31,12 +31,23 @@ type Key = [
 ];
 
 const linear: Ease = (k) => k;
-const INTRO = 2.2;
+const INTRO = 2.7;
+/** La mischia a cinque, prima dello zero: ne escono il quinto e il quarto. */
+const MELEE = 4.1;
 const BRAWL = 9;
 const FINALE = 2.8;
 const HOLD = 0.11;
 
 const WINNER: Key[] = [
+  [-4.1, 440, 0, "stand", "calm", linear, { dir: 1 }],
+  [-3.5, 440, 0, "guard", "angry", easeInOut],
+  [-2.65, 440, 0, "guard", "angry"],
+  [-2.45, 470, 0, "lock", "shout", easeIn],
+  [-1.6, 455, 0, "lock", "angry"],
+  [-1.35, 420, 0, "windup", "angry", easeOut],
+  [-1.2, 500, 0, "slash", "shout", easeIn],
+  [-0.7, 500, 0, "slash", "angry"],
+  [-0.2, 450, 0, "guard", "angry", easeInOut, { dir: -1 }],
   [0, 440, 0, "stand", "calm", linear, { dir: -1 }],
   [0.7, 440, 0, "guard", "angry", easeInOut],
   [0.95, 455, 0, "windup", "angry", easeOut],
@@ -70,6 +81,15 @@ const WINNER: Key[] = [
   [9, 380, 0, "victory", "smile", easeOut],
 ];
 const SECOND: Key[] = [
+  [-4.1, 0, 0, "stand", "calm", linear, { dir: -1 }],
+  [-3.5, 0, 0, "guard", "angry", easeInOut],
+  [-2.9, 0, 0, "guard", "angry"],
+  [-2.7, 0, 0, "block", "angry", easeOut],
+  [-2.45, 40, 0, "block", "hurt", easeOut],
+  [-2.2, 30, 0, "windup", "angry", easeOut],
+  [-2.05, -10, 0, "slash", "shout", easeIn],
+  [-1.5, 0, 0, "after", "angry", easeOut],
+  [-0.4, 0, 0, "guard", "angry", easeInOut, { dir: 1 }],
   [0, 0, 0, "stand", "calm", linear, { dir: 1 }],
   [0.7, 0, 0, "guard", "angry", easeInOut],
   [1.0, 0, 0, "kneel", "angry", easeOut],
@@ -97,6 +117,13 @@ const SECOND: Key[] = [
   [9, -390, 0, "down", "out"],
 ];
 const THIRD: Key[] = [
+  [-4.1, -440, 0, "stand", "calm", linear, { dir: 1 }],
+  [-3.5, -440, 0, "guard", "angry", easeInOut],
+  [-2.25, -440, 0, "guard", "angry"],
+  [-2, -330, 0, "dash", "shout", easeIn],
+  [-1.8, -290, 0, "uppercut", "shout", easeOut],
+  [-1.2, -300, 0, "uppercut", "angry"],
+  [-0.3, -440, 0, "guard", "angry", easeInOut],
   [0, -440, 0, "stand", "calm", linear, { dir: 1 }],
   [0.7, -440, 0, "guard", "angry", easeInOut],
   [0.95, -455, 0, "windup", "angry", easeOut],
@@ -119,10 +146,41 @@ const THIRD: Key[] = [
   [5.25, -1500, 900, "tumble", "hurt", easeOut, { spin: -1000 }],
   [9, -1500, 900, "tumble", "hurt", linear, { spin: -1000 }],
 ];
-const TRACKS = [WINNER, SECOND, THIRD];
+const FOURTH: Key[] = [
+  [-4.1, 840, 0, "stand", "calm", linear, { dir: -1 }],
+  [-3.5, 840, 0, "guard", "angry", easeInOut],
+  [-2.9, 860, 0, "windup", "angry", easeOut],
+  [-2.65, 760, 0, "dash", "shout", easeIn],
+  [-2.45, 700, 0, "lock", "shout"],
+  [-1.6, 690, 0, "lock", "shout"],
+  [-1.35, 680, 0, "block", "angry", easeOut],
+  [-1.2, 690, 0, "block", "hurt"],
+  [-0.5, 1900, 900, "tumble", "hurt", easeOut, { spin: -1000 }],
+  [9, 1900, 900, "tumble", "hurt", linear, { spin: -1000 }],
+];
+const FIFTH: Key[] = [
+  [-4.1, -840, 0, "stand", "calm", linear, { dir: 1 }],
+  [-3.6, -840, 0, "guard", "angry", easeInOut],
+  [-3.35, -840, 0, "kneel", "angry", easeOut],
+  [-2.9, -430, 430, "leap", "shout", easeOut],
+  [-2.65, -170, 0, "smash", "shout", easeIn],
+  [-2.3, -165, 0, "guard", "angry", easeInOut],
+  [-2.05, -160, 0, "hurt", "hurt", easeOut],
+  [-1.85, -190, 0, "hurt", "hurt"],
+  [-1, 700, 1500, "tumble", "hurt", easeOut, { spin: 900 }],
+  [9, 700, 1500, "tumble", "hurt", linear, { spin: 900 }],
+];
+const TRACKS = [WINNER, SECOND, THIRD, FOURTH, FIFTH];
+/** Oltre questa altezza il personaggio è volato via. */
+const GONE = 890;
 
 /** Colpi: istante, posizione e forza. Quelli forti fermano l'azione e mostrano la tavola a inchiostro. */
 const HITS: [t: number, x: number, y: number, strong: boolean][] = [
+  [-2.65, -80, 150, true],
+  [-2.45, 580, 200, false],
+  [-2.05, -120, 200, false],
+  [-1.85, -215, 210, true],
+  [-1.2, 640, 200, true],
   [1.3, 0, 190, true],
   [1.55, 0, 200, false],
   [1.7, 10, 180, false],
@@ -137,6 +195,16 @@ const HITS: [t: number, x: number, y: number, strong: boolean][] = [
 const HOLDS = HITS.filter((h) => h[3]).map((h) => h[0]);
 
 const CAMERA: [t: number, x: number, y: number, w: number, h: number, ease?: Ease][] = [
+  [-4.1, 0, 270, 2150, 860],
+  [-3.4, 0, 250, 1950, 800, easeInOut],
+  [-2.9, -300, 290, 1200, 760, easeInOut],
+  [-2.65, -100, 210, 800, 500, easeIn],
+  [-2.1, -120, 200, 720, 440],
+  [-1.85, -210, 220, 760, 480, easeIn],
+  [-1.6, 150, 260, 1500, 760, easeInOut],
+  [-1.3, 570, 210, 760, 460, easeInOut],
+  [-0.9, 640, 230, 860, 520, easeOut],
+  [-0.2, 0, 250, 1500, 760, easeInOut],
   [0, 0, 260, 1500, 860],
   [0.9, 0, 210, 1150, 640, easeInOut],
   [1.3, 0, 200, 900, 520, easeIn],
@@ -159,7 +227,7 @@ const CAMERA: [t: number, x: number, y: number, w: number, h: number, ease?: Eas
   [9, 40, 230, 1150, 600, easeInOut],
 ];
 
-export const FIGHT_SECONDS = INTRO + BRAWL + HOLDS.length * HOLD + FINALE;
+export const FIGHT_SECONDS = INTRO + MELEE + BRAWL + HOLDS.length * HOLD + FINALE;
 
 function sample(track: Key[], t: number) {
   let i = 1;
@@ -397,19 +465,20 @@ function intro(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
   ctx.fillRect(0, 0, W, H);
   const wide = W > H;
   // L'ordine delle vignette non deve anticipare la classifica.
-  const order = [0, 1, 2].sort((a, b) => noise(cast.seed + a * 7) - noise(cast.seed + b * 7));
+  const order = cast.roles.map((_, i) => i).sort((a, b) => noise(cast.seed + a * 7) - noise(cast.seed + b * 7));
+  const step = 0.42;
   order.forEach((role, i) => {
-    const k = easeOut(span(t, i * 0.55, i * 0.55 + 0.28));
+    const k = easeOut(span(t, i * step, i * step + 0.28));
     if (k === 0) return;
     const id = cast.roles[role];
     const c = dressed(id, cast.theme);
-    const [long, across] = wide ? [W / 3, H] : [H / 3, W];
-    const slant = wide ? W * 0.045 : H * 0.03;
+    const [long, across] = wide ? [W / order.length, H] : [H / order.length, W];
+    const slant = wide ? W * 0.03 : H * 0.02;
     const gap = Math.min(W, H) * 0.008;
     const slide = (1 - k) * across * (i % 2 ? 1 : -1);
     const [a, b] = [i * long + gap, (i + 1) * long - gap];
     const lo = i === 0 ? -slant * 2 : a;
-    const hi = i === 2 ? b + slant * 2 : b;
+    const hi = i === order.length - 1 ? b + slant * 2 : b;
     ctx.save();
     ctx.translate(wide ? 0 : slide, wide ? slide : 0);
     ctx.beginPath();
@@ -436,12 +505,12 @@ function intro(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
     focusLines(ctx, W, H, cx, cy, Math.min(long, across) * 0.42, "rgb(26 13 10 / 0.75)", Math.floor(t * 12) + i, 70);
-    const s = wide ? Math.min(H / 330, W / 520) : Math.min(H / 560, W / 420);
-    const drift = (t - i * 0.55) * 8;
+    const s = wide ? Math.min(H / 400, long / 170) : Math.min(long / 190, W / 420);
+    const drift = (t - i * step) * 8;
     ctx.translate(cx + (i % 2 ? drift : -drift), cy + (wide ? 262 : 268) * s);
-    ctx.scale(i === 2 || (!wide && i === 1) ? -s : s, s);
+    ctx.scale((wide ? i > 2 : i % 2) ? -s : s, s);
     drawFighter(ctx, id, POSES.guard, {
-      face: i === 1 ? "shout" : "angry",
+      face: i % 2 ? "shout" : "angry",
       wind: t * 9 + i,
       drag: 0.5,
       line: 4,
@@ -452,7 +521,7 @@ function intro(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
     if (song) {
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      if (wide) fitText(ctx, song, cx - slant * 0.6, H * 0.92, long * 0.82, H * 0.075, 2, cast.theme, true);
+      if (wide) fitText(ctx, song, cx - slant * 0.6, H * 0.92, long * 0.74, H * 0.075, 2, cast.theme, true);
       else fitText(ctx, song, W * (i % 2 ? 0.27 : 0.73), cy, W * 0.46, H * 0.036, 3, cast.theme);
     }
     ctx.restore();
@@ -508,7 +577,7 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
 
   const actors = TRACKS.map((track, i) => {
     const now = sample(track, t);
-    const before = sample(track, Math.max(0, t - 0.03));
+    const before = sample(track, t - 0.03);
     return { ...now, id: cast.roles[i], vx: (now.x - before.x) / 0.03, vy: (now.y - before.y) / 0.03 };
   });
   const world = () => {
@@ -530,7 +599,8 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
     drawFighter(ctx, id, at.pose, { face: at.face, wind: t * 7 + i * 2, drag, flat, glow: at.glow, theme: cast.theme });
     ctx.restore();
   };
-  const order = [2, 1, 0];
+  // Chi è volato via non si disegna più.
+  const order = [4, 3, 2, 1, 0].filter((i) => actors[i].y < GONE);
 
   // Tavola a inchiostro nell'istante dei colpi forti
   if (frozen) {
@@ -572,7 +642,8 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
   if (!locked) {
     drawScenery(ctx, camX, t, cast.theme);
     drawGround(ctx, camX, cast.theme);
-    for (const a of actors) {
+    for (const i of order) {
+      const a = actors[i];
       ctx.fillStyle = "rgb(16 6 6 / 0.4)";
       ctx.beginPath();
       ctx.ellipse(a.x, 2, Math.max(20, 84 - a.y * 0.1), Math.max(4, 15 - a.y * 0.02), 0, 0, 7);
@@ -586,7 +657,7 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
     if (speed > 650 && !locked) {
       [0.075, 0.05, 0.025].forEach((back, n) => {
         ctx.globalAlpha = 0.13 + n * 0.09;
-        drawActor(i, { ...actors[i], ...sample(TRACKS[i], Math.max(0, t - back)) }, colors[i]);
+        drawActor(i, { ...actors[i], ...sample(TRACKS[i], t - back) }, colors[i]);
       });
       ctx.globalAlpha = 1;
       if (a.y < 20)
@@ -626,6 +697,12 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
   if (locked) impact(ctx, -55, 200, (t - 5.36) % 0.16, false, beat, cast.theme);
 
   for (const [i, ht, x, y, dir] of [
+    [4, -2.65, -170, 170, 1],
+    [3, -2.45, 700, 190, -1],
+    [0, -2.45, 470, 190, 1],
+    [1, -2.05, -20, 190, -1],
+    [2, -1.85, -290, 200, 1],
+    [0, -1.2, 510, 190, 1],
     [0, 1.3, 130, 190, -1],
     [2, 1.3, -130, 190, 1],
     [0, 1.55, 130, 190, -1],
@@ -640,13 +717,18 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
     crescent(ctx, x, y, dir, t - ht + 0.04, colors[i]);
   HITS.forEach(([ht, x, y, strong], i) => impact(ctx, x, y, t - ht, strong, i * 31, cast.theme));
 
-  // Il terzo sparisce nel cielo con uno scintillio
+  // Chi vola via sparisce nel cielo con uno scintillio
   ctx.restore();
-  const star = span(t, 5.0, 5.35);
-  if (star > 0 && star < 1) {
+  for (const [from, x] of [
+    [-1.25, 0.62],
+    [-0.7, 0.9],
+    [5.0, 0.1],
+  ]) {
+    const star = span(t, from, from + 0.35);
+    if (star <= 0 || star >= 1) continue;
     const r = Math.sin(star * Math.PI) * Math.min(W, H) * 0.09;
     ctx.save();
-    ctx.translate(W * 0.1, H * 0.12);
+    ctx.translate(W * x, H * 0.12);
     ctx.rotate(star);
     ctx.fillStyle = "#fffbe0";
     ctx.beginPath();
@@ -706,9 +788,11 @@ function finale(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
   }
 
   const pop = easeOut(span(t, 0, 0.35));
+  // I piedi del cantante devono vedersi tutti.
+  const barefoot = cast.roles[0] === "cantante";
   const s = (wide ? H / 520 : Math.min(W / 400, H / 760)) * lerp(1.35, 1, pop);
   ctx.save();
-  ctx.translate(cx, wide ? H * 1.06 : H * 0.7);
+  ctx.translate(cx, H * (wide ? (barefoot ? 0.95 : 1.06) : barefoot ? 0.63 : 0.7));
   ctx.scale(-s, s);
   drawFighter(ctx, cast.roles[0], POSES.victory, {
     face: "smile",
@@ -771,7 +855,7 @@ export function drawFight(ctx: Ctx, W: number, H: number, t: number, cast: Fight
     return;
   }
   // I colpi forti fermano il tempo della scena per qualche fotogramma.
-  let story = t - INTRO;
+  let story = t - INTRO - MELEE;
   let frozen = false;
   for (const at of HOLDS) {
     if (story <= at) break;
@@ -797,8 +881,8 @@ export function castFight(
       noise(seed + a.length * 3 + a.charCodeAt(a.length - 1)) - noise(seed + b.length * 3 + b.charCodeAt(b.length - 1)),
   );
   return {
-    roles: roles as FightCast["roles"],
-    songs: [0, 1, 2].map((i) => ranked[i]?.title ?? "") as FightCast["songs"],
+    roles,
+    songs: roles.map((_, i) => ranked[i]?.title ?? ""),
     winners: ranked.filter((s) => s.position === 1).map((s) => s.title),
     seed,
     theme,

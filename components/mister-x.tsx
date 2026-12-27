@@ -2,11 +2,8 @@
 
 import { useState, useTransition } from "react";
 import { misterXAction } from "@/app/actions";
-import type { MisterXChoices } from "@/lib/store";
-import { Nixie } from "./nixie";
-import { SongLabel } from "./song-label";
 
-export function MisterX({ votes, votesAtRisk }: MisterXChoices) {
+export function MisterX({ votesAtRisk }: { votesAtRisk: number }) {
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
@@ -26,20 +23,11 @@ export function MisterX({ votes, votesAtRisk }: MisterXChoices) {
 
   return (
     <section className="mister-x panel" aria-labelledby="mister-x">
-      <h2 id="mister-x">I voti di Mister X</h2>
+      <h2 id="mister-x">Mister X</h2>
       <p>
-        È il membro virtuale del gruppo. Propone 7 canzoni prog e metal e dà da 10 in giù alle 10 che preferisce fra
-        tutte.
+        È il membro virtuale del gruppo. Propone 7 canzoni prog e metal e vota da solo, con un massimo di 10. I suoi
+        voti sono segreti.
       </p>
-      <ol>
-        {votes.map((song) => (
-          <li key={song.id}>
-            <Nixie value={song.value} />
-            <SongLabel {...song} />
-            <span className="by">{song.addedBy}</span>
-          </li>
-        ))}
-      </ol>
       <button type="button" className="primary" onClick={rechoose} disabled={pending}>
         {pending ? "Mister X ci ripensa…" : "Rifai scelte e voti di Mister X"}
       </button>

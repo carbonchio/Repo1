@@ -4,13 +4,13 @@ import { afterAll, beforeEach, expect, test } from "vitest";
 import "../lib/db";
 import {
   addSong,
-  getMisterX,
   getRanking,
   listVotableSongs,
   rechooseMisterX,
   removeSong,
   setVote,
   upsertUser,
+  votesOnMisterX,
 } from "../lib/store";
 
 // Uno schema a parte: le altre prove svuotano le tabelle mentre queste lavorano.
@@ -65,7 +65,7 @@ test("con un click cambia tutte le sue canzoni e rifà i voti, anche più volte 
   const before = await his();
   const [first] = (await listVotableSongs(pool, anna)).filter((s) => s.addedBy === "Mister X");
   await setVote(pool, anna, first.id, 12);
-  expect((await getMisterX(pool))!.votesAtRisk).toBe(1);
+  expect(await votesOnMisterX(pool)).toBe(1);
 
   await rechooseMisterX(pool);
   const after = await his();
@@ -74,9 +74,8 @@ test("con un click cambia tutte le sue canzoni e rifà i voti, anche più volte 
 
   await Promise.all([rechooseMisterX(pool), rechooseMisterX(pool), rechooseMisterX(pool)]);
   expect(await his()).toHaveLength(7);
-  const { votes: given, votesAtRisk } = (await getMisterX(pool))!;
-  expect(given.map((s) => s.value)).toEqual([10, 9, 8, 7, 6, 5, 4, 3]);
-  expect(votesAtRisk).toBe(0);
+  expect((await votes()).sort((a, b) => b - a)).toEqual([10, 9, 8, 7, 6, 5, 4, 3]);
+  expect(await votesOnMisterX(pool)).toBe(0);
   expect((await listVotableSongs(pool, anna)).some((s) => s.addedBy === "Anna")).toBe(true);
 });
 

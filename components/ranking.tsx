@@ -1,16 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition, type CSSProperties } from "react";
+import { useRef, useState, useTransition, type CSSProperties } from "react";
 import { rankingAction } from "@/app/actions";
 import type { RankedSong } from "@/lib/store";
+import { castFight, type FightCast } from "@/lib/fight/show";
+import { Fight } from "./fight";
 import { Gear } from "./gear";
 import { Machine } from "./machine";
 import { Nixie } from "./nixie";
 import { SongLabel } from "./song-label";
 
-/** Quanto lavora la macchina prima di mostrare il risultato. */
-const SHOW_MS = 1800;
+/** Quanto lavora la macchina prima del combattimento. */
+const SHOW_MS = 900;
 
 const animationsOff = () =>
   document.documentElement.hasAttribute("data-still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,9 +28,19 @@ const voters = (n: number) => (n === 1 ? "1 voto" : `${n} voti`);
 
 export function Ranking() {
   const [songs, setSongs] = useState<RankedSong[] | null>(null);
+  const [fight, setFight] = useState<{ cast: FightCast; songs: RankedSong[] } | null>(null);
+  const button = useRef<HTMLButtonElement>(null);
   const [run, setRun] = useState(0);
   const [error, setError] = useState("");
   const [pending, start] = useTransition();
+
+  function reveal(result: RankedSong[]) {
+    setFight(null);
+    setSongs(result);
+    setRun((n) => n + 1);
+    // Il pulsante era spento quando si è aperto il combattimento: il browser non può ridargli il fuoco da solo.
+    button.current?.focus({ preventScroll: true });
+  }
 
   const generate = () =>
     start(async () => {
@@ -41,8 +53,11 @@ export function Ranking() {
         ]);
         if (!result.ok) return setError(result.message);
         setError("");
-        setSongs(result.data);
-        setRun((n) => n + 1);
+        const voted = result.data.filter((song) => song.position !== null);
+        if (show && voted.length > 0) {
+          await document.fonts.load("40px Sancreek");
+          setFight({ cast: castFight(voted, Math.random() * 1000), songs: result.data });
+        } else reveal(result.data);
       } catch {
         setError("Il sito non risponde. Controlla la connessione e riprova.");
       } finally {
@@ -56,11 +71,12 @@ export function Ranking() {
 
   return (
     <>
+      {fight && <Fight cast={fight.cast} onEnd={() => reveal(fight.songs)} />}
       <Machine running={pending} />
       <div className="head center">
         <h1>Cosa suoniamo adesso?</h1>
         <p>La classifica somma i punti dati da tutto il gruppo in questo momento.</p>
-        <button type="button" className="primary big" onClick={generate} disabled={pending}>
+        <button ref={button} type="button" className="primary big" onClick={generate} disabled={pending}>
           {pending ? "Sommo i voti…" : songs ? "Genera di nuovo" : "Genera classifica"}
         </button>
       </div>

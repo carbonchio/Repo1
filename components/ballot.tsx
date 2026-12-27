@@ -101,8 +101,8 @@ export function Ballot({ songs }: { songs: VotableSong[] }) {
                   <div className="picker-foot">
                     {holder.size > (song.myVote ? 1 : 0) && (
                       <span>
-                        I tasti di rame sono già su altre canzoni. Se ne scegli uno, le due canzoni si scambiano il
-                        voto.
+                        I voti con il puntino sono già su altre canzoni. Se ne scegli uno, le due canzoni si scambiano
+                        il voto.
                       </span>
                     )}
                     {song.myVote && (

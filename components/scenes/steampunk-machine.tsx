@@ -1,5 +1,5 @@
 import { placeGears } from "@/lib/gears";
-import { GearTrain } from "./gear";
+import { GearTrain } from "../gear";
 
 const W = 860;
 const H = 320;
@@ -135,7 +135,7 @@ const Steam = ({ className }: { className: string }) => (
 );
 
 /** La macchina che calcola la classifica: ingranaggi, manometro e tromba da grammofono. */
-export function Machine({ running }: { running: boolean }) {
+export function SteampunkMachine({ running }: { running: boolean }) {
   return (
     <div className={running ? "machine running" : "machine"} aria-hidden>
       <div className="stage">

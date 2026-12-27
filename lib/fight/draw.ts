@@ -144,3 +144,14 @@ export function gearShape(r: number, teeth: number): Path2D {
   p.arc(0, 0, r * 0.35, 0, -Math.PI * 2, true);
   return p;
 }
+
+/** Sbuffo di fumo o di polvere. */
+export function puff(ctx: Ctx, x: number, y: number, r: number, alpha: number, color = "#f3dcb4") {
+  if (r <= 0 || alpha <= 0) return;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, 7);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}

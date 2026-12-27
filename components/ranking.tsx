@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useRef, useState, useTransition, type CSSProperties } from "react";
 import { rankingAction } from "@/app/actions";
 import type { RankedSong } from "@/lib/store";
+import { themeInfo } from "@/lib/themes";
 import { castFight, type FightCast } from "@/lib/fight/show";
 import { Fight } from "./fight";
-import { Gear } from "./gear";
-import { Machine } from "./machine";
 import { Nixie } from "./nixie";
+import { Medal } from "./ornaments";
+import { Machine } from "./scenes";
 import { SongLabel } from "./song-label";
+import { useTheme } from "./theme";
 
 /** Quanto lavora la macchina prima del combattimento. */
 const SHOW_MS = 900;
@@ -17,8 +19,8 @@ const SHOW_MS = 900;
 const animationsOff = () =>
   document.documentElement.hasAttribute("data-still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Cambia la velocità delle ruote già in moto, senza farle saltare. */
-function setGearSpeed(rate: number) {
+/** Cambia la velocità di ciò che sta già girando, senza farlo saltare. */
+function setSpin(rate: number) {
   for (const animation of document.getAnimations()) {
     if ((animation as CSSAnimation).animationName === "turn") animation.updatePlaybackRate(rate);
   }
@@ -27,6 +29,7 @@ function setGearSpeed(rate: number) {
 const voters = (n: number) => (n === 1 ? "1 voto" : `${n} voti`);
 
 export function Ranking() {
+  const { theme } = useTheme();
   const [songs, setSongs] = useState<RankedSong[] | null>(null);
   const [fight, setFight] = useState<{ cast: FightCast; songs: RankedSong[] } | null>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -45,7 +48,7 @@ export function Ranking() {
   const generate = () =>
     start(async () => {
       const show = !animationsOff();
-      if (show) setGearSpeed(9);
+      if (show) setSpin(9);
       try {
         const [result] = await Promise.all([
           rankingAction(),
@@ -55,13 +58,13 @@ export function Ranking() {
         setError("");
         const voted = result.data.filter((song) => song.position !== null);
         if (show && voted.length > 0) {
-          await document.fonts.load("40px Sancreek");
-          setFight({ cast: castFight(voted, Math.random() * 1000), songs: result.data });
+          await document.fonts.load(`40px "${themeInfo(theme).font}"`);
+          setFight({ cast: castFight(voted, Math.random() * 1000, theme), songs: result.data });
         } else reveal(result.data);
       } catch {
         setError("Il sito non risponde. Controlla la connessione e riprova.");
       } finally {
-        setGearSpeed(1);
+        setSpin(1);
       }
     });
 
@@ -105,9 +108,7 @@ export function Ranking() {
                 }
               >
                 <span className="position">
-                  {s.position! <= 2 && (
-                    <Gear teeth={s.position === 1 ? 18 : 16} metal={s.position === 1 ? "copper" : "iron"} />
-                  )}
+                  {s.position! <= 2 && <Medal position={s.position!} />}
                   <span className="sr">Posizione </span>
                   <b>{s.position}</b>
                 </span>

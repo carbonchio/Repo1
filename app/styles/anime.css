@@ -1,0 +1,76 @@
+/* Sigla di un cartone giapponese: cielo pieno, contorni a china, retini, rosa ciliegio e giallo. */
+[data-theme="anime"] {
+  --display: "Dela Gothic One", "Arial Black", sans-serif;
+  --body: 500 1.0625rem/1.5 "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
+  --ink: #17131f;
+  --pink: #ff6aa4;
+  --yellow: #ffe14a;
+  --bg: #7fd0ff;
+  --text: var(--ink);
+  --soft: #2a2540;
+  --focus: #4a2fd0;
+  --heading: #ffffff;
+  --heading-shadow: 3px 0 var(--ink), -3px 0 var(--ink), 0 3px var(--ink), 0 -3px var(--ink), 2px 2px var(--ink), -2px 2px var(--ink), 2px -2px var(--ink), -2px -2px var(--ink), 5px 6px 0 var(--pink);
+  --panel-ink: var(--ink);
+  --panel-soft: #514a68;
+  --panel-focus: #4a2fd0;
+  --panel-heading: var(--ink);
+  --line: #cfc8de;
+  --field: #ffffff;
+  --field-ink: var(--ink);
+  --field-line: var(--ink);
+  --field-radius: 14px;
+  --logo-small: 0.95rem;
+  --plate-size: clamp(1.9rem, 8.4vw, 3rem);
+  --dots: radial-gradient(circle, rgb(255 255 255 / 0.5) 0 2.5px, transparent 3px) 0 0 / 14px 14px;
+  --backdrop: var(--dots), linear-gradient(#2f9bf5, #8fd8ff 65%, #e4f7ff);
+  scrollbar-color: var(--pink) var(--bg);
+
+  strong, .song-title, button, .bar nav a, .search label, .toast.bad, .style-picker select { font-weight: 800; }
+  h1 { font-size: clamp(2.1rem, 7.6vw, 3.5rem); line-height: 1.15; }
+  .panel { border: 4px solid var(--ink); border-radius: 22px 22px 22px 6px; background: #fff; box-shadow: 7px 7px 0 var(--pink), 7px 7px 0 3px var(--ink); }
+  .plate { color: #fff; font-size: var(--plate-size); rotate: -3deg; }
+
+  button { border: 3px solid var(--ink); border-radius: 999px; background: linear-gradient(#ff9cc4 50%, var(--pink) 50%); color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
+  button:active:not(:disabled) { translate: 0 4px; box-shadow: 0 0 0 var(--ink); }
+  button:disabled { background: #d9d4e4; }
+  button.big:not(:disabled) { background: linear-gradient(#fff08f 50%, var(--yellow) 50%); }
+  button.big { border-width: 4px; padding-inline: 2.2rem; font-size: 1.35rem; box-shadow: 0 6px 0 var(--ink); }
+  button.danger { background: #d3163f; color: #fff; }
+  button.quiet { border-color: transparent; background: none; box-shadow: none; color: inherit; font-weight: 500; }
+
+  .bar { background: #fff; border-bottom: 4px solid var(--ink); padding-bottom: 0.6rem; }
+  .logo { font-size: 1.2rem; }
+  .bar nav a { border: 3px solid var(--ink); border-radius: 14px; background: #d8f1ff; }
+  .bar nav a[aria-current] { background: var(--yellow); }
+  .bulb { display: none; }
+
+  .error, .notice { border: 3px solid var(--ink); border-radius: 14px; background: #ffd0d8; font-weight: 800; }
+  .notice { background: #cdf7d0; }
+
+  .valve { border: 2.5px solid var(--ink); border-radius: 7px; background: linear-gradient(var(--yellow) 50%, #ffd21f 50%); font: 400 1.15rem/1 var(--display); }
+  .top .valve { font-size: 1.4rem; background: #fff; }
+
+  .ranking li { border: 3.5px solid var(--ink); border-radius: 18px 18px 18px 5px; background: #fff; box-shadow: 4px 5px 0 var(--ink); }
+  .position { font-size: 1.6rem; }
+  /* Bastoncino di zucchero */
+  .level { height: 16px; border: 2.5px solid var(--ink); border-radius: 9px; background: #efeaf6; }
+  .level i { border-right: 2.5px solid var(--ink); background: repeating-linear-gradient(115deg, var(--pink) 0 9px, #fff 9px 18px); }
+  .ranking .top { --soft: var(--ink); padding: 1.1rem 1.3rem; border-width: 5px; background: radial-gradient(circle, #ffc400 0 3px, transparent 3.6px) 0 0 / 15px 15px, var(--yellow); box-shadow: 7px 8px 0 var(--ink); }
+  .ranking .top-2 { background: radial-gradient(circle, #ff8fbd 0 3px, transparent 3.6px) 0 0 / 15px 15px, #ffbad6; }
+  .top .song-title { color: #fff; font-size: clamp(1.5rem, 5.6vw, 2.6rem); line-height: 1.15; text-shadow: 2.5px 0 var(--ink), -2.5px 0 var(--ink), 0 2.5px var(--ink), 0 -2.5px var(--ink), 2px 2px var(--ink), -2px 2px var(--ink), 2px -2px var(--ink), -2px -2px var(--ink); }
+  .top-2 .song-title { font-size: clamp(1.3rem, 4.8vw, 2rem); }
+  .top .song-meta { font-weight: 800; }
+  .medal { background: var(--ink); clip-path: polygon(50% 0, 59% 17%, 75% 7%, 76% 25%, 93% 25%, 84% 41%, 100% 50%, 84% 59%, 93% 75%, 76% 75%, 75% 93%, 59% 83%, 50% 100%, 41% 83%, 25% 93%, 24% 75%, 7% 75%, 16% 59%, 0 50%, 16% 41%, 7% 25%, 24% 25%, 25% 7%, 41% 17%); }
+  .top .position b { background: #fff; font-size: 1.5rem; }
+  @media (max-width: 34rem) { .panel { padding-inline: 0.8rem; } .ranking .top { padding: 0.9rem; } }
+
+  .values button { border-radius: 12px; background: #d8f1ff; }
+  .values .taken { background: #e3dfea; color: #514a68; }
+  .values .mine { background: var(--pink); translate: 0 4px; box-shadow: none; }
+  /* Fumetto */
+  .toast { border: 4px solid var(--ink); border-radius: 22px; background: #fff; box-shadow: 0 6px 0 var(--ink); }
+  .toast::before { content: ""; position: absolute; left: 2.2rem; top: -17px; width: 22px; height: 17px; background: var(--ink); clip-path: polygon(0 100%, 20% 0, 100% 100%); }
+  .toast::after { content: ""; position: absolute; left: calc(2.2rem + 5px); top: -9px; width: 12px; height: 12px; background: #fff; clip-path: polygon(0 100%, 12% 0, 100% 100%); }
+  .toast.bad { color: #b3103a; }
+}

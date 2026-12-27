@@ -1,5 +1,5 @@
 import { placeGears } from "@/lib/gears";
-import { GearTrain } from "./gear";
+import { GearTrain } from "../gear";
 
 const LEFT = placeGears(
   [
@@ -24,7 +24,7 @@ const RIGHT = placeGears(
 );
 
 /** Grandi ruote ai lati della pagina, dietro al contenuto. Solo sugli schermi larghi. */
-export function SideGears() {
+export function SteampunkBackdrop() {
   return (
     <div className="side-gears" aria-hidden>
       <div className="side left">

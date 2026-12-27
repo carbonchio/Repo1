@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ThemePicker } from "./theme";
 
 const KEY = "ingranaggi-fermi";
 
-export function MotionSwitch() {
+/** Piè di pagina. `picker` aggiunge la scelta dello stile dove manca la barra in alto. */
+export function MotionSwitch({ picker }: { picker: boolean }) {
   const [still, setStill] = useState(false);
 
   useEffect(() => {
@@ -21,6 +23,7 @@ export function MotionSwitch() {
 
   return (
     <footer className="foot">
+      {picker && <ThemePicker />}
       <button
         type="button"
         className="quiet"
@@ -31,7 +34,7 @@ export function MotionSwitch() {
           } catch {}
         }}
       >
-        {still ? "Avvia gli ingranaggi" : "Ferma gli ingranaggi"}
+        {still ? "Avvia le animazioni" : "Ferma le animazioni"}
       </button>
     </footer>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { GoogleButton } from "@/components/google-button";
-import { Porthole } from "@/components/porthole";
+import { LoginWindow } from "@/components/scenes";
 import { getMember } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Accedi" };
@@ -11,7 +11,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
   const { error } = await searchParams;
   return (
     <div className="signin">
-      <Porthole />
+      <LoginWindow />
       <div className="signin-text">
         <h1 className="plate">VoteTheSong</h1>
         <p>Il gruppo propone, vota e sceglie la prossima canzone da suonare.</p>

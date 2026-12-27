@@ -1,5 +1,8 @@
-import { CAST, FIGHTERS, POSES, drawFighter, mixPose, type Face, type FighterId, type PoseName } from "./cast";
-import { INK, clamp, easeIn, easeInOut, easeOut, gearShape, lerp, noise, span, type Ctx } from "./draw";
+import { themeInfo, type Theme } from "../themes";
+import { FIGHTERS, POSES, dressed, drawFighter, mixPose, type Face, type FighterId, type PoseName } from "./cast";
+import { INK, clamp, easeIn, easeInOut, easeOut, lerp, noise, puff, span, type Ctx } from "./draw";
+import { LOOKS, spark } from "./look";
+import { SKIES, drawGround, drawScenery } from "./places";
 
 /**
  * Il combattimento è una funzione del tempo: `drawFight` disegna un fotogramma qualsiasi senza ricordare nulla.
@@ -13,6 +16,7 @@ export type FightCast = {
   /** Tutte le canzoni al primo posto: più di una in caso di parità. */
   winners: string[];
   seed: number;
+  theme: Theme;
 };
 
 type Ease = (k: number) => number;
@@ -203,115 +207,11 @@ function focusLines(
   ctx.fill();
 }
 
-function puff(ctx: Ctx, x: number, y: number, r: number, alpha: number, color = "#f3dcb4") {
-  if (r <= 0 || alpha <= 0) return;
-  ctx.globalAlpha = alpha;
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, 7);
-  ctx.fill();
-  ctx.globalAlpha = 1;
-}
-
-function sky(ctx: Ctx, W: number, H: number, horizon: number) {
+function sky(ctx: Ctx, W: number, H: number, horizon: number, theme: Theme) {
   const g = ctx.createLinearGradient(0, horizon - Math.max(H * 0.8, 500), 0, horizon);
-  g.addColorStop(0, "#1f1638");
-  g.addColorStop(0.45, "#7c2d45");
-  g.addColorStop(0.78, "#e36a35");
-  g.addColorStop(1, "#ffd27a");
+  for (const [at, color] of SKIES[theme]) g.addColorStop(at, color);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-}
-
-/** Città di ciminiere vista da un tetto, con il sole a ingranaggio. Coordinate del mondo, y verso l'alto negativa. */
-function city(ctx: Ctx, camX: number, t: number) {
-  ctx.save();
-  ctx.translate(camX * 0.88 + 160, -300);
-  ctx.rotate(t * 0.12);
-  ctx.fillStyle = "#ffe6a0";
-  ctx.fill(gearShape(210, 22), "evenodd");
-  ctx.fillStyle = "#fff4cf";
-  ctx.beginPath();
-  ctx.arc(0, 0, 135, 0, 7);
-  ctx.fill();
-  ctx.restore();
-
-  for (const [px, py, s, v] of [
-    [-420, -560, 1, 14],
-    [520, -470, 0.62, -9],
-  ]) {
-    ctx.save();
-    ctx.translate(camX * 0.8 + px + t * v, py + Math.sin(t + px) * 6);
-    ctx.scale(s, s);
-    ctx.fillStyle = "#4a1c33";
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 130, 42, 0, 0, 7);
-    ctx.fill();
-    ctx.fill(
-      new Path2D("M-110 -8L-164 -40L-150 0L-164 40L-110 8ZM-44 52H44L32 76H-32ZM-34 38h4v16h-4ZM30 38h4v16h-4Z"),
-    );
-    ctx.fillStyle = "#ffc45e";
-    ctx.fillRect(-24, 58, 12, 8);
-    ctx.fillRect(-4, 58, 12, 8);
-    ctx.fillRect(16, 58, 12, 8);
-    ctx.restore();
-  }
-
-  for (const [depth, color, base, tall, seed] of [
-    [0.7, "#a5403c", 60, 190, 3],
-    [0.45, "#5b2032", 30, 170, 40],
-  ] as [number, string, number, number, number][]) {
-    ctx.save();
-    ctx.translate(camX * depth, 0);
-    for (let i = -13; i <= 13; i++) {
-      const [n, m] = [noise(seed + i), noise(seed * 2 + i * 5)];
-      const [x, h] = [i * 128 + n * 40, base + n * tall];
-      ctx.fillStyle = color;
-      ctx.fillRect(x, -h, 104 + m * 40, h + 20);
-      if (m > 0.5) {
-        ctx.fillRect(x + 20, -h - 90 - n * 60, 26, 170);
-        ctx.fillRect(x + 14, -h - 98 - n * 60, 38, 12);
-        for (let s = 0; s < 4; s++) {
-          const k = (t * 0.22 + s / 4 + n) % 1;
-          puff(ctx, x + 33 + k * 90, -h - 105 - n * 60 - k * 130, 12 + k * 36, 0.32 * (1 - k), "#f0b27c");
-        }
-      } else if (m > 0.25) {
-        ctx.beginPath();
-        ctx.arc(x + 58, -h, 44, Math.PI, 0);
-        ctx.fill();
-        ctx.fillRect(x + 55, -h - 84, 6, 50);
-      }
-      if (depth < 0.5) {
-        ctx.fillStyle = "#ffb84f";
-        for (let w = 0; w < 4; w++)
-          if (noise(i * 9 + w) > 0.45) ctx.fillRect(x + 14 + w * 24, -h + 24 + noise(i + w) * 30, 11, 16);
-      }
-    }
-    ctx.restore();
-  }
-}
-
-function roof(ctx: Ctx, camX: number) {
-  const g = ctx.createLinearGradient(0, -34, 0, 420);
-  g.addColorStop(0, "#8a4b32");
-  g.addColorStop(0.35, "#4d2822");
-  g.addColorStop(1, "#1d0f12");
-  ctx.fillStyle = g;
-  ctx.fillRect(camX - 2600, -34, 5200, 2600);
-  ctx.fillStyle = "#d9a849";
-  ctx.fillRect(camX - 2600, -42, 5200, 9);
-  ctx.strokeStyle = "rgb(20 8 6 / 0.55)";
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  for (let i = -16; i <= 16; i++) {
-    ctx.moveTo(i * 150, -33);
-    ctx.lineTo(i * 150 * 2.6, 460);
-  }
-  for (const y of [10, 74, 180, 350]) {
-    ctx.moveTo(camX - 2600, y);
-    ctx.lineTo(camX + 2600, y);
-  }
-  ctx.stroke();
 }
 
 function note(ctx: Ctx, x: number, y: number, size: number, angle: number, color: string) {
@@ -370,7 +270,7 @@ function beam(ctx: Ctx, x0: number, x1: number, y: number, t: number, power: num
   }
 }
 
-function impact(ctx: Ctx, x: number, y: number, age: number, strong: boolean, seed: number) {
+function impact(ctx: Ctx, x: number, y: number, age: number, strong: boolean, seed: number, theme: Theme) {
   const life = strong ? 0.6 : 0.34;
   if (age < 0 || age > life) return;
   const k = age / life;
@@ -410,10 +310,10 @@ function impact(ctx: Ctx, x: number, y: number, age: number, strong: boolean, se
       ctx.save();
       ctx.translate(sx, sy);
       ctx.rotate(k * 9 + i);
-      ctx.fillStyle = "#e0b257";
+      ctx.fillStyle = LOOKS[theme].metal[0];
       ctx.strokeStyle = INK;
       ctx.lineWidth = 3;
-      const g = gearShape(13, 8);
+      const g = spark(theme, 13, 8);
       ctx.stroke(g);
       ctx.fill(g, "evenodd");
       ctx.restore();
@@ -462,12 +362,13 @@ function fitText(
   maxWidth: number,
   size: number,
   maxLines: number,
+  theme: Theme,
   fromBottom = false,
 ) {
   let lines: string[] = [];
   let s = size;
   for (; s > 13; s *= 0.9) {
-    ctx.font = `${s}px Sancreek, serif`;
+    ctx.font = `${s}px "${themeInfo(theme).font}", serif`;
     lines = [""];
     for (const word of text.split(/\s+/)) {
       const last = lines[lines.length - 1];
@@ -483,7 +384,7 @@ function fitText(
     ctx.strokeStyle = INK;
     ctx.lineWidth = s * 0.24;
     ctx.strokeText(line, x, start + i * s * 1.05);
-    ctx.fillStyle = "#ffe9ad";
+    ctx.fillStyle = LOOKS[theme].text;
     ctx.fillText(line, x, start + i * s * 1.05);
   });
   return start + lines.length * s * 1.05;
@@ -501,7 +402,7 @@ function intro(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
     const k = easeOut(span(t, i * 0.55, i * 0.55 + 0.28));
     if (k === 0) return;
     const id = cast.roles[role];
-    const c = CAST[id];
+    const c = dressed(id, cast.theme);
     const [long, across] = wide ? [W / 3, H] : [H / 3, W];
     const slant = wide ? W * 0.045 : H * 0.03;
     const gap = Math.min(W, H) * 0.008;
@@ -539,21 +440,27 @@ function intro(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
     const drift = (t - i * 0.55) * 8;
     ctx.translate(cx + (i % 2 ? drift : -drift), cy + (wide ? 262 : 268) * s);
     ctx.scale(i === 2 || (!wide && i === 1) ? -s : s, s);
-    drawFighter(ctx, id, POSES.guard, { face: i === 1 ? "shout" : "angry", wind: t * 9 + i, drag: 0.5, line: 4 });
+    drawFighter(ctx, id, POSES.guard, {
+      face: i === 1 ? "shout" : "angry",
+      wind: t * 9 + i,
+      drag: 0.5,
+      line: 4,
+      theme: cast.theme,
+    });
     ctx.restore();
     const song = cast.songs[role];
     if (song) {
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      if (wide) fitText(ctx, song, cx - slant * 0.6, H * 0.92, long * 0.82, H * 0.075, 2, true);
-      else fitText(ctx, song, W * (i % 2 ? 0.27 : 0.73), cy, W * 0.46, H * 0.036, 3);
+      if (wide) fitText(ctx, song, cx - slant * 0.6, H * 0.92, long * 0.82, H * 0.075, 2, cast.theme, true);
+      else fitText(ctx, song, W * (i % 2 ? 0.27 : 0.73), cy, W * 0.46, H * 0.036, 3, cast.theme);
     }
     ctx.restore();
   });
 }
 
 function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast: FightCast) {
-  const colors = cast.roles.map((id) => CAST[id].aura);
+  const colors = cast.roles.map((id) => dressed(id, cast.theme).aura);
 
   // Taglio incrociato: schermo nero e due lame di luce
   if (t > 6.99 && t < 7.32) {
@@ -620,7 +527,7 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
       ctx.translate(0, 150);
     }
     const drag = clamp((actors[i].vx * at.dir) / 900, -0.5, 1.2) + (t > 7.3 ? 0.35 : 0.12);
-    drawFighter(ctx, id, at.pose, { face: at.face, wind: t * 7 + i * 2, drag, flat, glow: at.glow });
+    drawFighter(ctx, id, at.pose, { face: at.face, wind: t * 7 + i * 2, drag, flat, glow: at.glow, theme: cast.theme });
     ctx.restore();
   };
   const order = [2, 1, 0];
@@ -658,13 +565,13 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
     focusLines(ctx, W, H, W / 2, H / 2, Math.min(W, H) * 0.42, "rgb(26 13 10 / 0.8)", Math.floor(t * 14), 110);
-  } else sky(ctx, W, H, H / 2 + camY * scale);
+  } else sky(ctx, W, H, H / 2 + camY * scale, cast.theme);
 
   ctx.save();
   world();
   if (!locked) {
-    city(ctx, camX, t);
-    roof(ctx, camX);
+    drawScenery(ctx, camX, t, cast.theme);
+    drawGround(ctx, camX, cast.theme);
     for (const a of actors) {
       ctx.fillStyle = "rgb(16 6 6 / 0.4)";
       ctx.beginPath();
@@ -715,8 +622,8 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
       easeOut(span(t, 3.82, 3.92)) * (1 - easeIn(span(t, 4.35, 4.5))),
       colors[2],
     );
-  if (t > 3.9 && t < 4.4) impact(ctx, actors[1].x - 70, 200, ((t - 3.9) % 0.17) * 1.2, false, beat);
-  if (locked) impact(ctx, -55, 200, (t - 5.36) % 0.16, false, beat);
+  if (t > 3.9 && t < 4.4) impact(ctx, actors[1].x - 70, 200, ((t - 3.9) % 0.17) * 1.2, false, beat, cast.theme);
+  if (locked) impact(ctx, -55, 200, (t - 5.36) % 0.16, false, beat, cast.theme);
 
   for (const [i, ht, x, y, dir] of [
     [0, 1.3, 130, 190, -1],
@@ -731,7 +638,7 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
     [1, 5.3, 80, 190, -1],
   ])
     crescent(ctx, x, y, dir, t - ht + 0.04, colors[i]);
-  HITS.forEach(([ht, x, y, strong], i) => impact(ctx, x, y, t - ht, strong, i * 31));
+  HITS.forEach(([ht, x, y, strong], i) => impact(ctx, x, y, t - ht, strong, i * 31, cast.theme));
 
   // Il terzo sparisce nel cielo con uno scintillio
   ctx.restore();
@@ -761,11 +668,11 @@ function brawl(ctx: Ctx, W: number, H: number, t: number, frozen: boolean, cast:
 }
 
 function finale(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
-  const c = CAST[cast.roles[0]];
+  const c = dressed(cast.roles[0], cast.theme);
   const wide = W > H;
   const [cx, cy] = wide ? [W * 0.7, H * 0.55] : [W * 0.5, H * 0.4];
   const R = Math.hypot(W, H);
-  ctx.fillStyle = "#ffdf8e";
+  ctx.fillStyle = LOOKS[cast.theme].stage;
   ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = c.aura;
   ctx.beginPath();
@@ -780,7 +687,7 @@ function finale(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
   ctx.translate(cx, cy);
   ctx.rotate(-t * 0.4);
   ctx.fillStyle = "#fff6d6";
-  ctx.fill(gearShape(Math.min(W, H) * 0.46, 20), "evenodd");
+  ctx.fill(spark(cast.theme, Math.min(W, H) * 0.46, 20), "evenodd");
   ctx.restore();
 
   for (let i = 0; i < 34; i++) {
@@ -792,8 +699,8 @@ function finale(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(t * 2 + i);
-      ctx.fillStyle = i % 2 ? "#b9643a" : "#b98232";
-      ctx.fill(gearShape(r, 9), "evenodd");
+      ctx.fillStyle = LOOKS[cast.theme].confetti[i % 2];
+      ctx.fill(spark(cast.theme, r, 9), "evenodd");
       ctx.restore();
     }
   }
@@ -803,7 +710,14 @@ function finale(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
   ctx.save();
   ctx.translate(cx, wide ? H * 1.06 : H * 0.7);
   ctx.scale(-s, s);
-  drawFighter(ctx, cast.roles[0], POSES.victory, { face: "smile", wind: t * 6, drag: 0.6, glow: 0.4, line: 4.5 });
+  drawFighter(ctx, cast.roles[0], POSES.victory, {
+    face: "smile",
+    wind: t * 6,
+    drag: 0.6,
+    glow: 0.4,
+    line: 4.5,
+    theme: cast.theme,
+  });
   ctx.restore();
 
   const say = easeOut(span(t, 0.3, 0.6));
@@ -816,8 +730,17 @@ function finale(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
     const text = cast.winners.join(" e ");
     if (wide) {
       ctx.textAlign = "left";
-      const y = fitText(ctx, tie ? "Primo posto a pari merito" : "Vince", W * 0.06, H * 0.36, W * 0.42, H * 0.09, 2);
-      fitText(ctx, text, W * 0.06, y + H * 0.05, W * 0.44, H * 0.15, 4);
+      const y = fitText(
+        ctx,
+        tie ? "Primo posto a pari merito" : "Vince",
+        W * 0.06,
+        H * 0.36,
+        W * 0.42,
+        H * 0.09,
+        2,
+        cast.theme,
+      );
+      fitText(ctx, text, W * 0.06, y + H * 0.05, W * 0.44, H * 0.15, 4, cast.theme);
     } else {
       const g = ctx.createLinearGradient(0, H * 0.62, 0, H * 0.74);
       g.addColorStop(0, "transparent");
@@ -825,8 +748,17 @@ function finale(ctx: Ctx, W: number, H: number, t: number, cast: FightCast) {
       ctx.fillStyle = g;
       ctx.fillRect(-W, H * 0.62, W * 3, H);
       ctx.textAlign = "center";
-      const y = fitText(ctx, tie ? "Primo posto a pari merito" : "Vince", W / 2, H * 0.755, W * 0.86, H * 0.042, 2);
-      fitText(ctx, text, W / 2, y + H * 0.025, W * 0.88, H * 0.066, 3);
+      const y = fitText(
+        ctx,
+        tie ? "Primo posto a pari merito" : "Vince",
+        W / 2,
+        H * 0.755,
+        W * 0.86,
+        H * 0.042,
+        2,
+        cast.theme,
+      );
+      fitText(ctx, text, W / 2, y + H * 0.025, W * 0.88, H * 0.066, 3, cast.theme);
     }
     ctx.restore();
   }
@@ -855,7 +787,11 @@ export function drawFight(ctx: Ctx, W: number, H: number, t: number, cast: Fight
 }
 
 /** Assegna i personaggi alle prime canzoni. Cambiando seme cambia anche chi vince. */
-export function castFight(ranked: { title: string; position: number | null }[], seed: number): FightCast {
+export function castFight(
+  ranked: { title: string; position: number | null }[],
+  seed: number,
+  theme: Theme = "steampunk",
+): FightCast {
   const roles = [...FIGHTERS].sort(
     (a, b) =>
       noise(seed + a.length * 3 + a.charCodeAt(a.length - 1)) - noise(seed + b.length * 3 + b.charCodeAt(b.length - 1)),
@@ -865,5 +801,6 @@ export function castFight(ranked: { title: string; position: number | null }[], 
     songs: [0, 1, 2].map((i) => ranked[i]?.title ?? "") as FightCast["songs"],
     winners: ranked.filter((s) => s.position === 1).map((s) => s.title),
     seed,
+    theme,
   };
 }

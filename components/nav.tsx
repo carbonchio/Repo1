@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { Gear } from "./gear";
+import { Mark } from "./ornaments";
+import { ThemePicker } from "./theme";
 
 const PAGES = [
   ["/", "Classifica"],
@@ -17,7 +18,7 @@ export function Nav({ name }: { name: string }) {
     <header className="bar">
       <div className="bar-inner">
         <span className="logo">
-          <Gear teeth={12} metal="brass" />
+          <Mark />
           VoteTheSong
         </span>
         <nav aria-label="Pagine">
@@ -29,7 +30,8 @@ export function Nav({ name }: { name: string }) {
           ))}
         </nav>
         <div className="who">
-          <span>{name}</span>
+          <ThemePicker />
+          <span className="name">{name}</span>
           <button type="button" className="quiet on-dark" onClick={() => signOut({ callbackUrl: "/accedi" })}>
             Esci
           </button>

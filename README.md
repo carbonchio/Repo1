@@ -6,6 +6,7 @@ Il sito con cui il gruppo sceglie la prossima canzone da suonare.
 - Ognuno propone fino a 10 canzoni, scegliendole tra i suggerimenti di YouTube.
 - Ognuno vota le canzoni da 1 a 30, usando ogni voto una volta sola. Se si sceglie un voto già usato, le due canzoni se lo scambiano.
 - "Genera classifica" somma i voti ed evidenzia le prime due posizioni. A parità di punti la posizione è la stessa.
+- Ognuno sceglie dal menu "Stile" fra steampunk, fantasy, sci-fi e anime. La scelta resta sul dispositivo per un anno.
 
 ## Pubblicare il sito (Vercel e Neon)
 

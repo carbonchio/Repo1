@@ -1,5 +1,5 @@
 import { placeGears } from "@/lib/gears";
-import { GearTrain } from "./gear";
+import { GearTrain } from "../gear";
 
 const GEARS = placeGears(
   [
@@ -23,7 +23,7 @@ const TOP = placeGears(
 const RIBS = [-0.72, -0.4, 0, 0.4, 0.72];
 
 /** Un oblò da cui si vede passare il dirigibile del gruppo. */
-export function Porthole() {
+export function SteampunkWindow() {
   return (
     <div className="porthole" aria-hidden>
       <GearTrain gears={GEARS} module={9} width={520} height={520} />

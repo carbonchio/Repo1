@@ -1,0 +1,87 @@
+/* Stazione orbitale: scafo bianco, arancio di segnalazione, blu cobalto, display a cristalli liquidi. */
+[data-theme="scifi"] {
+  --display: "Michroma", "Eurostile", sans-serif;
+  --body: 400 1.0625rem/1.5 "Chakra Petch", "Trebuchet MS", sans-serif;
+  --bg: #070b1f;
+  --text: #eef3ff;
+  --soft: #b6c3e4;
+  --ink: #10162b;
+  --orange: #ff6a30;
+  --cobalt: #2746ff;
+  --lcd: #8fe3ff;
+  --focus: #8fe3ff;
+  --heading: #ffffff;
+  --heading-shadow: 0 3px 18px rgb(7 11 31 / 0.9);
+  --panel-ink: var(--ink);
+  --panel-soft: #46516f;
+  --panel-focus: var(--cobalt);
+  --panel-heading: var(--ink);
+  --line: #aeb9cd;
+  --field: #ffffff;
+  --field-ink: var(--ink);
+  --field-line: #10162b;
+  --field-radius: 0;
+  --plate-size: clamp(1.4rem, 6.4vw, 2.3rem);
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='700'%3E%3Ccircle cx='246' cy='315' r='0.7' fill='%23ffd7b8'/%3E%3Ccircle cx='495' cy='163' r='0.7' fill='%23fff'/%3E%3Ccircle cx='25' cy='416' r='1.1' fill='%23fff'/%3E%3Ccircle cx='232' cy='537' r='1.1' fill='%23b9ccff'/%3E%3Ccircle cx='181' cy='113' r='1.1' fill='%23fff'/%3E%3Ccircle cx='31' cy='661' r='1.1' fill='%23b9ccff'/%3E%3Ccircle cx='203' cy='173' r='1.1' fill='%23b9ccff'/%3E%3Ccircle cx='647' cy='386' r='0.7' fill='%23b9ccff'/%3E%3Ccircle cx='692' cy='402' r='0.9' fill='%23fff'/%3E%3Ccircle cx='258' cy='489' r='1.1' fill='%23fff'/%3E%3Ccircle cx='565' cy='312' r='0.7' fill='%23b9ccff'/%3E%3Ccircle cx='591' cy='324' r='0.9' fill='%23ffd7b8'/%3E%3Ccircle cx='438' cy='618' r='1.1' fill='%23ffd7b8'/%3E%3Ccircle cx='467' cy='170' r='0.9' fill='%23b9ccff'/%3E%3Ccircle cx='270' cy='49' r='0.7' fill='%23fff'/%3E%3Ccircle cx='478' cy='646' r='1.1' fill='%23ffd7b8'/%3E%3Ccircle cx='722' cy='356' r='0.9' fill='%23fff'/%3E%3Ccircle cx='73' cy='427' r='0.9' fill='%23ffd7b8'/%3E%3Ccircle cx='287' cy='193' r='1.1' fill='%23ffd7b8'/%3E%3Ccircle cx='769' cy='607' r='1.1' fill='%23fff'/%3E%3Ccircle cx='336' cy='108' r='0.7' fill='%23fff'/%3E%3Ccircle cx='289' cy='601' r='0.9' fill='%23fff'/%3E%3Ccircle cx='344' cy='186' r='1.1' fill='%23ffd7b8'/%3E%3Ccircle cx='31' cy='48' r='1.1' fill='%23fff'/%3E%3Ccircle cx='297' cy='339' r='0.7' fill='%23b9ccff'/%3E%3Ccircle cx='300' cy='334' r='0.9' fill='%23ffd7b8'/%3E%3Ccircle cx='640' cy='84' r='1.1' fill='%23fff'/%3E%3Ccircle cx='459' cy='304' r='0.9' fill='%23b9ccff'/%3E%3Ccircle cx='395' cy='618' r='0.9' fill='%23b9ccff'/%3E%3Ccircle cx='591' cy='14' r='1.1' fill='%23fff'/%3E%3Ccircle cx='470' cy='178' r='1.1' fill='%23b9ccff'/%3E%3Ccircle cx='302' cy='590' r='0.7' fill='%23ffd7b8'/%3E%3Ccircle cx='217' cy='439' r='0.9' fill='%23fff'/%3E%3Ccircle cx='65' cy='68' r='0.7' fill='%23fff'/%3E%3Ccircle cx='614' cy='158' r='0.7' fill='%23ffd7b8'/%3E%3Ccircle cx='601' cy='260' r='1.1' fill='%23fff'/%3E%3Ccircle cx='130' cy='546' r='1.1' fill='%23ffd7b8'/%3E%3Ccircle cx='672' cy='210' r='1.6' fill='%23fff'/%3E%3Ccircle cx='252' cy='454' r='1.6' fill='%23ffd7b8'/%3E%3Ccircle cx='42' cy='229' r='1.6' fill='%23ffd7b8'/%3E%3Ccircle cx='259' cy='667' r='1.6' fill='%23fff'/%3E%3Ccircle cx='515' cy='197' r='0.7' fill='%23fff'/%3E%3Ccircle cx='265' cy='264' r='0.9' fill='%23fff'/%3E%3Ccircle cx='795' cy='242' r='1.6' fill='%23b9ccff'/%3E%3Ccircle cx='150' cy='337' r='0.7' fill='%23b9ccff'/%3E%3Ccircle cx='583' cy='124' r='1.6' fill='%23fff'/%3E%3Ccircle cx='511' cy='401' r='0.7' fill='%23ffd7b8'/%3E%3Ccircle cx='220' cy='591' r='0.9' fill='%23b9ccff'/%3E%3Ccircle cx='308' cy='677' r='1.6' fill='%23b9ccff'/%3E%3Ccircle cx='435' cy='545' r='0.9' fill='%23b9ccff'/%3E%3Ccircle cx='351' cy='406' r='1.6' fill='%23fff'/%3E%3Ccircle cx='291' cy='647' r='0.9' fill='%23fff'/%3E%3Ccircle cx='409' cy='639' r='0.9' fill='%23b9ccff'/%3E%3Ccircle cx='688' cy='66' r='0.9' fill='%23ffd7b8'/%3E%3Ccircle cx='587' cy='488' r='1.6' fill='%23ffd7b8'/%3E%3Ccircle cx='228' cy='8' r='0.9' fill='%23fff'/%3E%3Ccircle cx='18' cy='629' r='1.1' fill='%23fff'/%3E%3Ccircle cx='410' cy='395' r='0.9' fill='%23fff'/%3E%3Ccircle cx='211' cy='170' r='1.1' fill='%23ffd7b8'/%3E%3Ccircle cx='544' cy='455' r='0.7' fill='%23fff'/%3E%3Ccircle cx='40' cy='613' r='0.7' fill='%23ffd7b8'/%3E%3Ccircle cx='579' cy='268' r='0.9' fill='%23fff'/%3E%3Ccircle cx='376' cy='86' r='0.7' fill='%23b9ccff'/%3E%3Ccircle cx='360' cy='81' r='0.7' fill='%23ffd7b8'/%3E%3Ccircle cx='395' cy='215' r='1.1' fill='%23ffd7b8'/%3E%3Ccircle cx='244' cy='503' r='1.6' fill='%23fff'/%3E%3Ccircle cx='84' cy='122' r='1.1' fill='%23ffd7b8'/%3E%3Ccircle cx='430' cy='459' r='0.7' fill='%23fff'/%3E%3Ccircle cx='657' cy='314' r='1.6' fill='%23ffd7b8'/%3E%3Ccircle cx='126' cy='576' r='0.9' fill='%23b9ccff'/%3E%3C/svg%3E");
+  --logo-small: 0.9rem;
+  --backdrop: var(--stars), radial-gradient(ellipse at 15% 85%, #3b2a9c, transparent 55%), radial-gradient(ellipse at 90% 10%, #14438f, transparent 50%), var(--bg);
+  scrollbar-color: var(--cobalt) var(--bg);
+
+  h1 { font-size: clamp(1.7rem, 6.6vw, 2.9rem); line-height: 1.2; }
+  h2 { font-size: 1.25rem; line-height: 1.35; }
+
+  /* Lamiere con due angoli tagliati: il colore è in --c, il taglio in --cut */
+  .panel, .plate, .ranking li, button, .toast {
+    border: 0; border-radius: 0;
+    background: linear-gradient(135deg, transparent var(--cut, 9px), var(--c) 0) left / 51% 100% no-repeat, linear-gradient(-45deg, transparent var(--cut, 9px), var(--c) 0) right / 51% 100% no-repeat;
+  }
+  .panel, .plate { --c: #e8ecf2; --cut: 20px; filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.5)); }
+  .panel { padding: 1.5rem 1.5rem 1.25rem; }
+  .panel::before, .plate::before { content: ""; position: absolute; top: 0; right: 0; width: 7rem; height: 6px; background: var(--orange); }
+  .plate { padding: 0.7em 0.9em; color: var(--ink); text-shadow: none; position: relative; }
+
+  button { --cut: 8px; --c: var(--orange); --focus: #fff; color: var(--ink); }
+  .panel button { --focus: var(--cobalt); }
+  button:active:not(:disabled) { translate: 0 2px; }
+  button:disabled { --c: #a9b4c9; color: #28324f; }
+  button.big { --cut: 14px; padding: 1rem 2.2rem; font-size: 1.1rem; }
+  button.danger { --c: #c4152f; color: #fff; }
+  button.quiet { background: none; color: inherit; }
+
+  .bar { background: linear-gradient(#ffffff, #cfd7e4); color: var(--ink); border-bottom: 6px solid var(--orange); --focus: var(--cobalt); padding-bottom: 0.5rem; }
+  .logo { font-size: 1.05rem; }
+  .bar nav a { border: 2px solid var(--ink); background: #f7f9fc; }
+  .bar nav a[aria-current] { background: var(--ink); color: #fff; }
+  .bulb { background: #aeb9cd; }
+  [aria-current] .bulb { background: var(--orange); }
+  .style-picker select { background: #fff; }
+
+  .head p, .tally { text-shadow: 0 1px 6px #070b1f; }
+  .error { border: 0; border-left: 8px solid #c4152f; border-radius: 0; background: #ffe3e0; color: #6e0a1a; }
+  .notice { border: 0; border-left: 8px solid var(--cobalt); border-radius: 0; background: #dfe8ff; color: #10206e; }
+
+  /* Display a cristalli liquidi */
+  .valve { width: 1.5rem; background: linear-gradient(#0c1430, #16224d); border-radius: 2px; color: var(--lcd); font: 400 1.05rem/1 var(--display); }
+  .top .valve { font-size: 1.25rem; }
+
+  .ranking li { --c: #e8ecf2; --cut: 13px; }
+  .position { font-size: 1.35rem; }
+  /* Tacche di carica */
+  .level { height: 12px; background: repeating-linear-gradient(90deg, #c2cbda 0 9px, transparent 9px 12px); }
+  .level i { background: repeating-linear-gradient(90deg, var(--fill, var(--cobalt)) 0 9px, transparent 9px 12px); }
+  .ranking .top { --c: var(--orange); --cut: 22px; --soft: var(--ink); --focus: var(--ink); --fill: var(--ink); padding: 1.4rem 1.5rem; }
+  .ranking .top-2 { --c: var(--cobalt); --soft: #dfe6ff; --focus: #fff; --fill: #fff; color: #fff; }
+  .top .level { background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.35) 0 9px, transparent 9px 12px); }
+  .top .song-title { font-size: clamp(1.25rem, 4.6vw, 2.1rem); line-height: 1.2; }
+  .top-2 .song-title { font-size: clamp(1.1rem, 4vw, 1.6rem); }
+  .medal { border: 5px dashed #fff; border-radius: 50%; }
+  .top .position b { background: #fff; color: var(--ink); font-size: 1.35rem; }
+  @media (max-width: 34rem) { .panel { padding-inline: 1rem; } .ranking .top { padding: 1.1rem; } }
+
+  .values button { --c: #ffffff; --cut: 7px; font-size: 1.1rem; filter: drop-shadow(0 2px 0 #7c89a5); }
+  .values button:hover:not(:disabled) { --c: #cfe9ff; }
+  .values .taken { --c: #b4bfd3; }
+  .values .mine { --c: var(--orange); }
+  .toast { --c: #ffffff; --cut: 14px; color: var(--ink); filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.6)); border-left: 8px solid var(--orange); }
+  .toast.bad { color: #9c0f25; }
+}

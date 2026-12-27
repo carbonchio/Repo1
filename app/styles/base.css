@@ -111,7 +111,9 @@ button.quiet { border-color: transparent; background: none; box-shadow: none; co
 .ballot li + li, .mine-list li + li, .found li { border-top: 1px solid var(--line); }
 .ballot-row, .mine-list li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; padding: 0.7rem 0.25rem; }
 .mister-x { margin-top: 2rem; }
-.mister-x button { margin-top: 1rem; }
+.mister-x ol { list-style: none; margin: 1rem 0; padding: 0; }
+.mister-x li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: center; padding: 0.6rem 0.25rem; }
+.mister-x li + li { border-top: 1px solid var(--line); }
 .mister-x .error, .mister-x .notice { margin: 1rem 0 0; }
 .mister-x-note { margin-top: 0.75rem; color: var(--soft); }
 .by { display: block; margin-top: 0.15rem; color: var(--soft); font-size: 0.9rem; }

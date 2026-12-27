@@ -3,7 +3,7 @@ export const THEMES = [
   { id: "steampunk", label: "Steampunk", font: "Sancreek", chrome: "#1a0f0a" },
   { id: "fantasy", label: "Fantasy", font: "Uncial Antiqua", chrome: "#17483c" },
   { id: "scifi", label: "Sci-fi", font: "Michroma", chrome: "#ffffff" },
-  { id: "anime", label: "Anime", font: "Dela Gothic One", chrome: "#ffffff" },
+  { id: "anime", label: "Anime", font: "Yusei Magic", chrome: "#fbf5e3" },
 ] as const;
 
 export type Theme = (typeof THEMES)[number]["id"];

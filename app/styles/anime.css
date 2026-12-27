@@ -1,77 +1,87 @@
-/* Sigla di un cartone giapponese: cielo pieno, contorni a china, retini, rosa ciliegio e giallo. */
+/* Film d'animazione dipinto a mano: cielo d'estate, colline ad acquerello, carta, legno e tetti rossi. */
 [data-theme="anime"] {
-  --display: "Dela Gothic One", "Arial Black", sans-serif;
-  --body: 500 1.0625rem/1.5 "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Trebuchet MS", sans-serif;
-  --ink: #17131f;
-  --pink: #ff6aa4;
-  --yellow: #ffe14a;
-  --bg: #7fd0ff;
-  --text: var(--ink);
-  --soft: #2a2540;
-  --focus: #4a2fd0;
-  --heading: #ffffff;
-  --heading-shadow: 3px 0 var(--ink), -3px 0 var(--ink), 0 3px var(--ink), 0 -3px var(--ink), 2px 2px var(--ink), -2px 2px var(--ink), 2px -2px var(--ink), -2px -2px var(--ink), 5px 6px 0 var(--pink);
-  --panel-ink: var(--ink);
-  --panel-soft: #514a68;
-  --panel-focus: #4a2fd0;
-  --panel-heading: var(--ink);
-  --line: #cfc8de;
-  --field: #ffffff;
-  --field-ink: var(--ink);
-  --field-line: var(--ink);
-  --field-radius: 14px;
-  --logo-small: 0.95rem;
-  --plate-size: clamp(1.9rem, 8.4vw, 3rem);
-  --dots: radial-gradient(circle, rgb(255 255 255 / 0.5) 0 2.5px, transparent 3px) 0 0 / 14px 14px;
-  --backdrop: var(--dots), linear-gradient(#2f9bf5, #8fd8ff 65%, #e4f7ff);
-  scrollbar-color: var(--pink) var(--bg);
+  --display: "Yusei Magic", "Trebuchet MS", sans-serif;
+  --body: 400 1.0625rem/1.5 "Kiwi Maru", Georgia, serif;
+  --ink: #4a3327;
+  --roof: #bf4129;
+  --leaf: #4c7f34;
+  --bg: #63a046;
+  --text: #2c3a33;
+  --soft: #2f4038;
+  --focus: #1f5f8b;
+  --heading: #24425a;
+  --halo: 0 0 6px #fffbe9, 0 0 14px #fffbe9, 0 0 26px rgb(255 251 233 / 0.85);
+  --heading-shadow: var(--halo);
+  --panel-ink: #3d2c22;
+  --panel-soft: #6a5441;
+  --panel-focus: #1f5f8b;
+  --panel-heading: var(--roof);
+  --line: #dccba4;
+  --field: #fffdf4;
+  --field-ink: #3d2c22;
+  --field-line: #94744f;
+  --field-radius: 10px;
+  --logo-small: 1.15rem;
+  --plate-size: clamp(2.2rem, 9.6vw, 3.6rem);
+  /* Grana della carta da acquerello */
+  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .48 0 0 0 0 .25 .55 0 0 0 -.21'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)'/%3E%3C/svg%3E");
+  --backdrop: linear-gradient(#3d8ecb, #93cde6 48%, #f0f3dc 76%);
+  /* Bordo tracciato a mano */
+  --hand: 18px 30px 16px 34px / 30px 16px 34px 18px;
+  scrollbar-color: var(--leaf) #e9efcf;
 
-  strong, .song-title, button, .bar nav a, .search label, .toast.bad, .style-picker select { font-weight: 800; }
-  h1 { font-size: clamp(2.1rem, 7.6vw, 3.5rem); line-height: 1.15; }
-  .panel { border: 4px solid var(--ink); border-radius: 22px 22px 22px 6px; background: #fff; box-shadow: 7px 7px 0 var(--pink), 7px 7px 0 3px var(--ink); }
-  .plate { color: #fff; font-size: var(--plate-size); rotate: -3deg; }
+  strong, .song-title, button, .bar nav a, .search label, .toast.bad, .style-picker select { font-weight: 500; }
+  h1 { font-size: clamp(2.3rem, 8.4vw, 3.9rem); }
+  /* Il testo fuori dai pannelli sta su un foglietto, perché sotto c'è il paesaggio */
+  .head p, .tally, .signin-text > p:not(.error), .foot { width: fit-content; padding: 0.3rem 0.9rem; border-radius: var(--hand); background: rgb(255 250 235 / 0.86); }
+  .foot { margin: 0 auto 4rem; }
+  .panel { border: 2px solid #a98a60; border-radius: var(--hand); background: var(--paper), #fffaeb; box-shadow: 0 10px 24px rgb(40 60 30 / 0.28); }
+  .plate { rotate: -2deg; }
 
-  button { border: 3px solid var(--ink); border-radius: 999px; background: linear-gradient(#ff9cc4 50%, var(--pink) 50%); color: var(--ink); box-shadow: 0 4px 0 var(--ink); }
-  button:active:not(:disabled) { translate: 0 4px; box-shadow: 0 0 0 var(--ink); }
-  button:disabled { background: #d9d4e4; }
-  button.big:not(:disabled) { background: linear-gradient(#fff08f 50%, var(--yellow) 50%); }
-  button.big { border-width: 4px; padding-inline: 2.2rem; font-size: 1.35rem; box-shadow: 0 6px 0 var(--ink); }
-  button.danger { background: #d3163f; color: #fff; }
-  button.quiet { border-color: transparent; background: none; box-shadow: none; color: inherit; font-weight: 500; }
+  button { border: 2px solid var(--ink); border-radius: 14px 18px 13px 19px / 18px 13px 19px 14px; background: linear-gradient(#5f9440, #46762f); color: #fffdf0; box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.25), 0 3px 0 var(--ink); }
+  button:active:not(:disabled) { box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.25), 0 0 0 var(--ink); }
+  button:disabled { background: #d8d2bd; color: #55483a; }
+  button.big { padding-inline: 2.4rem; font-size: 1.55rem; }
+  button.big:not(:disabled), button.danger { background: linear-gradient(#cd5139, #b03a24); }
+  button.quiet { border-color: transparent; background: none; box-shadow: none; color: inherit; }
 
-  .bar { background: #fff; border-bottom: 4px solid var(--ink); padding-bottom: 0.6rem; }
-  .logo { font-size: 1.2rem; }
-  .bar nav a { border: 3px solid var(--ink); border-radius: 14px; background: #d8f1ff; }
-  .bar nav a[aria-current] { background: var(--yellow); }
+  /* Barra di carta con l'orlo d'erba */
+  .bar { padding-bottom: 0.6rem; background: var(--paper), #fbf5e3; color: #3d2c22; box-shadow: 0 6px 16px rgb(40 60 30 / 0.2); }
+  .bar::after { content: ""; position: absolute; inset: auto 0 -9px; height: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='14'%3E%3Cpath d='M0 0H60V4L56 9L53 4L49 13L46 4L41 8L37 4L34 12L30 4L25 9L22 4L17 14L15 4L10 8L7 4L3 11L0 4Z' fill='%23558a39'/%3E%3C/svg%3E") repeat-x; }
+  .logo { color: var(--roof); font-size: 1.55rem; }
+  .bar nav a { border: 2px solid transparent; border-radius: 14px 18px 13px 19px / 18px 13px 19px 14px; }
+  .bar nav a[aria-current] { border-color: var(--ink); background: #dcebb4; }
   .bulb { display: none; }
 
-  .vote.set { border-radius: 16px; }
-  .error, .notice { border: 3px solid var(--ink); border-radius: 14px; background: #ffd0d8; font-weight: 800; }
-  .notice { background: #cdf7d0; }
+  .vote.set { background: var(--paper), #f6e7bf; color: #3d2c22; }
+  .error, .notice { border-color: #a63a28; border-radius: var(--hand); background: #fbe0d3; color: #6d1f12; }
+  .notice { border-color: var(--leaf); background: #e6f1c9; color: #2b4a1c; }
 
-  .valve { border: 2.5px solid var(--ink); border-radius: 7px; background: linear-gradient(var(--yellow) 50%, #ffd21f 50%); font: 400 1.15rem/1 var(--display); }
-  .top .valve { font-size: 1.4rem; background: #fff; }
+  /* Tessere di legno */
+  .valve { border: 1.5px solid #6e4a2a; border-radius: 6px 8px 7px 9px; background: linear-gradient(100deg, #e8c48e, #d6a96c); color: #3d2416; font: 400 1.35rem/1 var(--display); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.45); }
+  .top .valve { font-size: 1.6rem; }
 
-  .ranking li { border: 3.5px solid var(--ink); border-radius: 18px 18px 18px 5px; background: #fff; box-shadow: 4px 5px 0 var(--ink); }
-  .position { font-size: 1.6rem; }
-  /* Bastoncino di zucchero */
-  .level { height: 16px; border: 2.5px solid var(--ink); border-radius: 9px; background: #efeaf6; }
-  .level i { border-right: 2.5px solid var(--ink); background: repeating-linear-gradient(115deg, var(--pink) 0 9px, #fff 9px 18px); }
-  .ranking .top { --soft: var(--ink); padding: 1.1rem 1.3rem; border-width: 5px; background: radial-gradient(circle, #ffc400 0 3px, transparent 3.6px) 0 0 / 15px 15px, var(--yellow); box-shadow: 7px 8px 0 var(--ink); }
-  .ranking .top-2 { background: radial-gradient(circle, #ff8fbd 0 3px, transparent 3.6px) 0 0 / 15px 15px, #ffbad6; }
-  .top .song-title { color: #fff; font-size: clamp(1.5rem, 5.6vw, 2.6rem); line-height: 1.15; text-shadow: 2.5px 0 var(--ink), -2.5px 0 var(--ink), 0 2.5px var(--ink), 0 -2.5px var(--ink), 2px 2px var(--ink), -2px 2px var(--ink), 2px -2px var(--ink), -2px -2px var(--ink); }
-  .top-2 .song-title { font-size: clamp(1.3rem, 4.8vw, 2rem); }
-  .top .song-meta { font-weight: 800; }
-  .medal { background: var(--ink); clip-path: polygon(50% 0, 59% 17%, 75% 7%, 76% 25%, 93% 25%, 84% 41%, 100% 50%, 84% 59%, 93% 75%, 76% 75%, 75% 93%, 59% 83%, 50% 100%, 41% 83%, 25% 93%, 24% 75%, 7% 75%, 16% 59%, 0 50%, 16% 41%, 7% 25%, 24% 25%, 25% 7%, 41% 17%); }
-  .top .position b { background: #fff; font-size: 1.5rem; }
-  @media (max-width: 34rem) { .panel { padding-inline: 0.8rem; } .ranking .top { padding: 0.9rem; } }
+  .ranking li { border: 2px solid #a98a60; border-radius: var(--hand); background: var(--paper), #fffaeb; box-shadow: 0 6px 14px rgb(40 60 30 / 0.22); }
+  .position { color: var(--roof); }
+  /* Un prato che cresce */
+  .level { height: 15px; border: 2px solid #94744f; border-radius: 9px; background: #efe3c2; }
+  .level i { border-radius: 0 7px 7px 0; background: url("/anime/meadow.webp") 0 -30px / auto 130px; }
+  .ranking .top { --soft: #4d3a24; padding: 1.1rem 1.3rem; border: 3px solid var(--ink); background: var(--paper), radial-gradient(ellipse at 20% 0%, #fff3b8, transparent 60%), linear-gradient(100deg, #f7d873, #f2bf4c); box-shadow: 0 10px 22px rgb(40 60 30 / 0.32); }
+  .ranking .top-2 { --soft: #23404f; background: var(--paper), radial-gradient(ellipse at 20% 0%, #eefaf8, transparent 60%), linear-gradient(100deg, #b9e0ea, #8cc6dc); }
+  .top .song-title { color: #3d2416; line-height: 1.12; }
+  /* Margherita */
+  .medal { background: #fffdf2; clip-path: polygon(50% 0, 57% 5%, 60% 20%, 72% 9%, 81% 10%, 83% 19%, 76% 32%, 91% 32%, 99% 40%, 97% 50%, 82% 56%, 95% 65%, 96% 75%, 88% 81%, 72% 77%, 74% 92%, 66% 99%, 57% 95%, 50% 81%, 43% 95%, 34% 99%, 26% 92%, 28% 77%, 12% 81%, 4% 75%, 5% 65%, 18% 56%, 3% 50%, 1% 40%, 9% 32%, 24% 32%, 17% 19%, 19% 10%, 28% 9%, 40% 20%, 43% 5%); }
+  .top .position b { width: 2.3rem; height: 2.3rem; background: #f3c74f; color: #3d2416; font-size: 1.5rem; }
+  @media (max-width: 34rem) { .panel { padding-inline: 0.9rem; } .ranking .top { padding: 0.9rem; } }
 
-  .values button { border-radius: 12px; background: #d8f1ff; }
-  .values .taken { background: #e3dfea; color: #514a68; }
-  .values .mine { background: var(--pink); translate: 0 4px; box-shadow: none; }
-  /* Fumetto */
-  .toast { border: 4px solid var(--ink); border-radius: 22px; background: #fff; box-shadow: 0 6px 0 var(--ink); }
-  .toast::before { content: ""; position: absolute; left: 2.2rem; top: -17px; width: 22px; height: 17px; background: var(--ink); clip-path: polygon(0 100%, 20% 0, 100% 100%); }
-  .toast::after { content: ""; position: absolute; left: calc(2.2rem + 5px); top: -9px; width: 12px; height: 12px; background: #fff; clip-path: polygon(0 100%, 12% 0, 100% 100%); }
-  .toast.bad { color: #b3103a; }
+  /* Sassolini dipinti */
+  .values button { border: 1.5px solid #94744f; border-radius: 47% 53% 50% 50% / 53% 48% 52% 47%; background: radial-gradient(circle at 35% 25%, #ffffff, #f3e8cc 65%); color: #3d2416; box-shadow: 0 3px 0 #b9986a; }
+  .values button:nth-child(3n) { border-radius: 53% 47% 46% 54% / 48% 54% 46% 52%; }
+  .values .taken { background: #d9ccab; color: #55432f; }
+  .values .mine { border-color: var(--ink); background: linear-gradient(#cd5139, #b03a24); color: #fffdf0; box-shadow: none; }
+  .toast { border: 2px solid #a98a60; border-radius: var(--hand); background: var(--paper), #fffaeb; color: #3d2c22; box-shadow: 0 8px 20px rgb(40 60 30 / 0.4); }
+  .toast.bad { color: #a02c18; }
+
+  .picture { border: 7px solid #fffaeb; outline: 2px solid #a98a60; outline-offset: -1px; border-radius: 30px 44px 28px 48px / 44px 30px 48px 28px; box-shadow: 0 10px 24px rgb(40 60 30 / 0.3); }
+  .machine { padding-inline: 1rem; padding-bottom: 1.75rem; }
 }

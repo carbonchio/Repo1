@@ -22,9 +22,9 @@ export const SKIES: Record<Theme, [number, string][]> = {
     [1, "#ff9a6b"],
   ],
   anime: [
-    [0, "#0f7ff0"],
-    [0.55, "#5dbcff"],
-    [1, "#dff5ff"],
+    [0, "#3d8ecb"],
+    [0.6, "#93cde6"],
+    [1, "#f0f3dc"],
   ],
 };
 
@@ -312,117 +312,67 @@ function outpost(ctx: Ctx, camX: number, t: number) {
     });
 }
 
-/** Pomeriggio d'estate in città: cumuli giganti, tetti, fili della luce e petali. */
-function town(ctx: Ctx, camX: number, t: number) {
-  ctx.save();
-  ctx.translate(camX * 0.9, 0);
-  ctx.fillStyle = "#fff6b8";
-  ctx.save();
-  ctx.translate(330, -520);
-  ctx.rotate(t * 0.15);
-  ctx.beginPath();
-  for (let i = 0; i < 24; i++)
-    ctx.lineTo(Math.cos((i / 12) * Math.PI) * (i % 2 ? 84 : 150), Math.sin((i / 12) * Math.PI) * (i % 2 ? 84 : 150));
-  ctx.fill();
-  disc(ctx, 0, 0, 76, "#ffffff");
-  ctx.restore();
-  ctx.restore();
-
-  for (const [px, size, drift] of [
-    [-560, 1.5, 7],
-    [180, 1.1, 5],
-    [860, 1.6, 7],
-  ]) {
-    ctx.save();
-    ctx.translate(camX * 0.86 + px + t * drift, 0);
-    ctx.scale(size, size);
-    for (const [dy, color] of [
-      [0, "#ffffff"],
-      [46, "#cfeaff"],
-    ] as [number, string][])
-      for (let i = 0; i < 16; i++) {
-        const y = -60 - noise(i + px) * 250;
-        disc(ctx, (noise(i * 4 + px) - 0.5) * 380 * (1 + y / 420), y + dy, 48 + noise(i * 2) * 40, color);
-      }
-    ctx.restore();
+/** I quadri dello stile anime, dipinti da scripts/paint-anime.mjs. */
+const paintings = new Map<string, HTMLImageElement>();
+function painting(name: "clouds" | "hills" | "meadow"): HTMLImageElement {
+  let image = paintings.get(name);
+  if (!image) {
+    image = new Image();
+    image.src = `/anime/${name}.webp`;
+    paintings.set(name, image);
   }
+  return image;
+}
 
-  for (const [depth, wall, shade, tall, seed] of [
-    [0.68, "#a9cdf2", "#86b0e2", 150, 3],
-    [0.42, "#fff4e4", "#e8cdb8", 90, 40],
-  ] as [number, string, string, number, number][])
-    layer(ctx, camX, depth, 160, (x, i) => {
-      const [n, m] = [noise(seed + i), noise(seed * 2 + i * 5)];
-      const near = depth < 0.5;
-      const h = 70 + n * tall;
-      const box = new Path2D(`M${x} 20V${-h}H${x + 138}V20Z`);
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 7;
-      ctx.strokeStyle = near ? INK : "#5f87c4";
-      ctx.stroke(box);
-      ctx.fillStyle = wall;
-      ctx.fill(box);
-      ctx.fillStyle = shade;
-      ctx.fillRect(x + 92, -h, 46, h + 20);
-      const roof = new Path2D(
-        m > 0.45
-          ? `M${x - 16} ${-h}L${x + 34} ${-h - 56}H${x + 104}L${x + 154} ${-h}Z`
-          : `M${x - 8} ${-h}V${-h - 16}H${x + 146}V${-h}Z`,
-      );
-      ctx.stroke(roof);
-      ctx.fillStyle = near ? ["#ff7f8e", "#3fa7e8", "#ffc93c", "#5cc98a"][Math.abs(i) % 4] : "#7a9edb";
-      ctx.fill(roof);
-      ctx.fillStyle = near ? "#5fb8f0" : "#dff1ff";
-      for (let w = 0; w < 3; w++) ctx.fillRect(x + 16 + w * 40, -h + 22, 24, 26);
-    });
+/** Da aspettare prima del combattimento. Se un quadro non arriva restano cielo e prato a tinta unita. */
+export async function preloadPlaces(theme: Theme) {
+  if (theme !== "anime") return;
+  await Promise.allSettled((["clouds", "hills", "meadow"] as const).map((name) => painting(name).decode()));
+}
 
-  // Pali della luce
-  layer(ctx, camX, 0.3, 520, (x) => {
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 11;
-    ctx.beginPath();
-    ctx.moveTo(x, 10);
-    ctx.lineTo(x, -330);
-    ctx.moveTo(x - 46, -300);
-    ctx.lineTo(x + 46, -300);
-    ctx.moveTo(x - 34, -270);
-    ctx.lineTo(x + 34, -270);
-    ctx.stroke();
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    for (const [dx, y] of [
-      [-44, -304],
-      [44, -304],
-      [30, -274],
-    ]) {
-      ctx.moveTo(x + dx, y);
-      ctx.quadraticCurveTo(x + dx + 260, y + 90, x + dx + 520, y);
-    }
-    ctx.stroke();
-  });
-
-  ctx.fillStyle = "#ff9cc5";
-  for (let i = 0; i < 26; i++) {
-    const k = (noise(i) + t * (0.08 + noise(i + 7) * 0.08)) % 1;
+/** Ripete il quadro in orizzontale, una volta sì e una no allo specchio, così i bordi combaciano. */
+function hang(ctx: Ctx, image: HTMLImageElement, x: number, y: number, w: number, h: number, mirror: boolean) {
+  if (!image.naturalWidth) return;
+  for (let i = -2; i <= 2; i++) {
     ctx.save();
-    ctx.translate(camX + (noise(i * 3) - 0.5) * 1700 - k * 400, -620 + k * 640);
-    ctx.rotate(t * 2 + i);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, 12, 6, 0, 0, 7);
-    ctx.fill();
+    ctx.translate(x + i * w, y);
+    if (mirror && i % 2) ctx.scale(-1, 1);
+    ctx.drawImage(image, -w / 2, 0, w + 1, h);
     ctx.restore();
   }
 }
 
+/** Collina d'estate: cumuli che passano piano, casette dal tetto rosso, erba al vento. */
+function countryside(ctx: Ctx, camX: number, t: number) {
+  hang(ctx, painting("clouds"), camX * 0.92 - 500 + t * 9, -960, 2400, 900, true);
+  hang(ctx, painting("hills"), camX * 0.62 + 200, -560, 2275, 560, true);
+  // Semi di tarassaco nel vento
+  for (let i = 0; i < 26; i++) {
+    const k = (noise(i) + t * (0.05 + noise(i + 7) * 0.06)) % 1;
+    const x = camX + (noise(i * 3) - 0.8) * 1700 + k * 900;
+    const y = -60 - noise(i * 5) * 460 + Math.sin(t * 2 + i) * 16;
+    ctx.strokeStyle = "rgb(255 253 240 / 0.9)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    for (let s = 0; s < 6; s++) {
+      ctx.moveTo(x, y);
+      ctx.lineTo(x + Math.cos(s * 1.05 + t) * 7, y + Math.sin(s * 1.05 + t) * 7);
+    }
+    ctx.moveTo(x, y);
+    ctx.lineTo(x - 3, y + 14);
+    ctx.stroke();
+  }
+}
+
 export function drawScenery(ctx: Ctx, camX: number, t: number, theme: Theme) {
-  ({ steampunk: city, fantasy: kingdom, scifi: outpost, anime: town })[theme](ctx, camX, t);
+  ({ steampunk: city, fantasy: kingdom, scifi: outpost, anime: countryside })[theme](ctx, camX, t);
 }
 
 const GROUNDS: Record<Theme, { fill: [string, string, string]; edge: string; joints: string }> = {
   steampunk: { fill: ["#8a4b32", "#4d2822", "#1d0f12"], edge: "#d9a849", joints: "rgb(20 8 6 / 0.55)" },
   fantasy: { fill: ["#8b93a3", "#545a72", "#22243c"], edge: "#6fbf73", joints: "rgb(20 20 45 / 0.5)" },
   scifi: { fill: ["#e8ecf2", "#9aa6bf", "#3a4468"], edge: "#ff6a30", joints: "rgb(16 22 43 / 0.45)" },
-  anime: { fill: ["#ffe9c9", "#f2c9a6", "#c98d86"], edge: "#17131f", joints: "rgb(23 19 31 / 0.3)" },
+  anime: { fill: ["#8cc35a", "#5f9d45", "#2f6338"], edge: "#8cc35a", joints: "transparent" },
 };
 
 export function drawGround(ctx: Ctx, camX: number, theme: Theme) {
@@ -433,6 +383,10 @@ export function drawGround(ctx: Ctx, camX: number, theme: Theme) {
   g.addColorStop(1, fill[2]);
   ctx.fillStyle = g;
   ctx.fillRect(camX - 2600, -34, 5200, 2600);
+  if (theme === "anime") {
+    hang(ctx, painting("meadow"), 0, -64, 1500, 525, false);
+    return;
+  }
   ctx.fillStyle = edge;
   ctx.fillRect(camX - 2600, -42, 5200, 9);
   ctx.strokeStyle = joints;

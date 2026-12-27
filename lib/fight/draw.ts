@@ -32,6 +32,7 @@ export class Brush {
     readonly ctx: Ctx,
     readonly flat: string | null = null,
     readonly line = 5,
+    readonly ink = INK,
   ) {}
 
   /** Riempie la forma con un colore, un'ombra netta sul lato opposto alla luce e il contorno. */
@@ -40,7 +41,7 @@ export class Brush {
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     if (line) {
-      ctx.strokeStyle = flat ?? INK;
+      ctx.strokeStyle = flat ?? this.ink;
       ctx.lineWidth = line;
       ctx.stroke(path);
     }
@@ -104,7 +105,7 @@ export class Brush {
     });
     const { ctx, flat } = this;
     ctx.lineJoin = "round";
-    ctx.strokeStyle = flat ?? INK;
+    ctx.strokeStyle = flat ?? this.ink;
     ctx.lineWidth = line;
     ctx.stroke(path);
     ctx.fillStyle = flat ?? color;

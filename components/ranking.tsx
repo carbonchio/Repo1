@@ -5,6 +5,7 @@ import { useRef, useState, useTransition, type CSSProperties } from "react";
 import { rankingAction } from "@/app/actions";
 import type { RankedSong } from "@/lib/store";
 import { themeInfo } from "@/lib/themes";
+import { preloadPlaces } from "@/lib/fight/places";
 import { castFight, type FightCast } from "@/lib/fight/show";
 import { Fight } from "./fight";
 import { Nixie } from "./nixie";
@@ -58,7 +59,7 @@ export function Ranking() {
         setError("");
         const voted = result.data.filter((song) => song.position !== null);
         if (show && voted.length > 0) {
-          await document.fonts.load(`40px "${themeInfo(theme).font}"`);
+          await Promise.all([document.fonts.load(`40px "${themeInfo(theme).font}"`), preloadPlaces(theme)]);
           setFight({ cast: castFight(voted, Math.random() * 1000, theme), songs: result.data });
         } else reveal(result.data);
       } catch {

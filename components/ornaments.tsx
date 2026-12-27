@@ -32,13 +32,11 @@ export function Mark() {
         </>
       )}
       {theme === "anime" && (
-        <path
-          d="M14 31a5.5 4.5 0 1 1-3-4V8l20-5v21a5.5 4.5 0 1 1-3-4V11l-14 3.5Z"
-          fill="#ff4f93"
-          stroke="#17131f"
-          strokeWidth="2.6"
-          strokeLinejoin="round"
-        />
+        <>
+          <path d="M19 38Q18 26 21 17" fill="none" stroke="#5b7f3a" strokeWidth="3" strokeLinecap="round" />
+          <path d="M21 20Q4 20 3 5Q20 4 21 20Z" fill="#6fa548" />
+          <path d="M21 17Q23 3 37 4Q38 18 21 17Z" fill="#9cc65a" />
+        </>
       )}
     </svg>
   );

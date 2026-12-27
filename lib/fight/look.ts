@@ -10,6 +10,8 @@ export type Look = {
   /** Avambracci e testa del martello del bassista. */
   steel: Pair;
   text: string;
+  /** Colore dei contorni, se non è quello comune. */
+  ink?: string;
   /** Fondo della pagina del vincitore. */
   stage: string;
   confetti: [string, string];
@@ -136,59 +138,72 @@ export const LOOKS: Record<Theme, Look> = {
       },
     },
   },
+  // Colori di campagna, tenui, con il contorno a matita marrone.
   anime: {
-    metal: ["#ffe14a", "#f0a01e"],
-    accent: ["#ff7fb2", "#d3407c"],
-    steel: ["#fff7ea", "#d9c8c0"],
-    text: "#ffffff",
-    stage: "#fff2a8",
-    confetti: ["#ff7fb2", "#4db8ff"],
+    metal: ["#d9b878", "#a07c42"],
+    accent: ["#d9604a", "#9c3a2a"],
+    steel: ["#c9c2b0", "#8f8874"],
+    ink: "#4a3327",
+    text: "#fffbe9",
+    stage: "#d8ebc8",
+    confetti: ["#d9604a", "#f3c74f"],
     builds: {
       misterx: {
-        coat: ["#2b2440", "#151024"],
-        sleeve: ["#3b3258", "#1e1832"],
-        legs: ["#251f38", "#120e1f"],
-        boots: ["#1d182d", "#0d0a17"],
-        cape: ["#2a2342", "#120d22"],
-        aura: "#a06bff",
-        guitar: ["#e2283c", "#97121f"],
-        blade: ["#ffe14a", "#f0a01e"],
+        coat: ["#3d4a52", "#273138"],
+        sleeve: ["#4b5a62", "#303c44"],
+        legs: ["#364148", "#222a30"],
+        boots: ["#3a2f29", "#231b17"],
+        cape: ["#36444d", "#212b32"],
+        aura: "#8aa7c9",
+        guitar: ["#b5503c", "#7a3022"],
+        blade: ["#e3c784", "#ab8745"],
       },
       cantante: {
-        hair: ["#6b4a2e", "#3f2a18"],
-        coat: ["#3fbf7f", "#1f8553"],
-        sleeve: ["#ffffff", "#c9d0e6"],
-        legs: ["#2f3a78", "#1b2350"],
-        aura: "#7be06a",
-        guitar: ["#fff7ea", "#c9b8b0"],
+        skin: ["#f6d3ae", "#dfa883"],
+        hair: ["#7d5535", "#573820"],
+        coat: ["#e0a83e", "#b07c22"],
+        sleeve: ["#fbf3dd", "#d8c9a4"],
+        legs: ["#6d7f8c", "#4a5a66"],
+        boots: ["#f6d3ae", "#dfa883"],
+        eye: "#6a4a30",
+        aura: "#f3c74f",
+        guitar: ["#8c6a48", "#5e452c"],
       },
       chitarrista1: {
-        hair: ["#ff7a2e", "#c9440f"],
-        coat: ["#23233a", "#101020"],
-        sleeve: ["#ffffff", "#c9d0e6"],
-        legs: ["#23233a", "#101020"],
-        boots: ["#ff4f5e", "#b51f38"],
-        aura: "#ff7a3c",
-        guitar: ["#ffcf2e", "#dd8a12"],
-        blade: ["#ffffff", "#bcc6dd"],
+        skin: ["#f6d3ae", "#dfa883"],
+        hair: ["#b5623a", "#814020"],
+        coat: ["#7c5b3c", "#553c26"],
+        sleeve: ["#fbf3dd", "#d8c9a4"],
+        legs: ["#5d6b4a", "#404b32"],
+        boots: ["#8a5c38", "#5d3b21"],
+        eye: "#5b7f3a",
+        aura: "#f0a35a",
+        guitar: ["#c8553d", "#8d3325"],
+        blade: ["#efe9d6", "#bdb498"],
       },
       bassista: {
-        coat: ["#e23c4e", "#98172e"],
-        sleeve: ["#e23c4e", "#98172e"],
-        legs: ["#3f63b8", "#263f80"],
-        boots: ["#ffffff", "#bcc6dd"],
-        aura: "#ffcf2e",
-        guitar: ["#35b27c", "#177350"],
+        skin: ["#e0ab7e", "#b87f55"],
+        hair: ["#6e4a33", "#4a2f1f"],
+        coat: ["#5b7fa0", "#3c5a78"],
+        sleeve: ["#fbf3dd", "#d8c9a4"],
+        legs: ["#5b7fa0", "#3c5a78"],
+        boots: ["#6b4a30", "#46301e"],
+        eye: "#6a4a30",
+        aura: "#f3d27a",
+        guitar: ["#7f9a58", "#566d38"],
       },
       chitarrista2: {
-        hair: ["#ff8fc0", "#cf4a8c"],
-        coat: ["#5fc8ff", "#2f86cf"],
-        sleeve: ["#ffffff", "#c9d0e6"],
-        legs: ["#2f3a78", "#1b2350"],
-        boots: ["#ffffff", "#bcc6dd"],
-        aura: "#ff7fb2",
-        guitar: ["#a06bff", "#6334c4"],
-        blade: ["#ffffff", "#bcc6dd"],
+        skin: ["#fadcc3", "#e2b195"],
+        hair: ["#4c4658", "#322d3d"],
+        coat: ["#a9c4c9", "#7899a1"],
+        sleeve: ["#a9c4c9", "#7899a1"],
+        legs: ["#fbf3dd", "#d3c39c"],
+        boots: ["#7b4a34", "#522e1e"],
+        eye: "#4f6f8f",
+        aura: "#a8dbe6",
+        guitar: ["#4f8a86", "#30605d"],
+        blade: ["#efe9d6", "#bdb498"],
+        cape: ["#c8553d", "#8d3325"],
       },
     },
   },
@@ -198,6 +213,16 @@ export const LOOKS: Record<Theme, Look> = {
 export function spark(theme: Theme, r: number, teeth: number): Path2D {
   if (theme === "steampunk") return gearShape(r, teeth);
   const p = new Path2D();
+  if (theme === "anime" && teeth > 12) {
+    // In grande diventa una margherita
+    for (let i = 0; i < 12; i++) {
+      const at = (i / 12) * Math.PI * 2;
+      p.moveTo(0, 0);
+      p.arc(Math.cos(at) * r * 0.78, Math.sin(at) * r * 0.78, r * 0.22, at - Math.PI / 2, at + Math.PI / 2);
+      p.closePath();
+    }
+    return p;
+  }
   if (theme === "anime") {
     p.moveTo(0, r);
     p.bezierCurveTo(-r * 1.1, 0, -r * 0.6, -r, -r * 0.2, -r);

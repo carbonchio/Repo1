@@ -62,9 +62,18 @@
 .thrust { transform-box: fill-box; transform-origin: 100% 50%; }
 
 /* Anime */
-[data-theme="anime"] { --note: #ff4f93; --note-glow: #fff; }
-.gear.sunburst { left: 27%; top: -14%; width: 46%; }
-.speaker { transform-box: fill-box; transform-origin: 50% 100%; }
+[data-theme="anime"] { --note: #c8452f; --note-glow: #fffbe9; }
+[data-theme="anime"] .notes { left: 82%; }
+.painted { position: absolute; background-size: 100% 100%; }
+.painted.clouds { left: -12%; top: 0; width: max(124%, 1500px); aspect-ratio: 2400 / 900; background-image: url("/anime/clouds.webp"); }
+.painted.hills { left: -1%; bottom: clamp(70px, 13vh, 130px); width: max(102%, 1250px); aspect-ratio: 2600 / 640; background-image: url("/anime/hills.webp"); }
+.painted.meadow { inset: auto 0 0; height: clamp(90px, 17vh, 170px); background: url("/anime/meadow.webp") 0 0 / auto 300px repeat-x; }
+.picture { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#4a98cf, #a9d9ea 60%, #f0f3dc 85%); }
+.picture .clouds { left: -8%; top: -12%; width: 116%; }
+.picture .hills { bottom: 14%; width: 118%; left: -6%; }
+.picture .meadow { height: 27%; background-size: auto 210px; }
+.curtain { transform-box: fill-box; transform-origin: 50% 0; }
+.cat { transform-box: fill-box; transform-origin: 50% 100%; }
 .band { position: absolute; left: 0; bottom: 0; width: 100%; height: 125%; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -87,8 +96,9 @@
   .robot-eyes { animation: lids 5s infinite; }
   .meridian { animation: meridian 5s ease-in-out infinite alternate; }
   .thrust { animation: thrust 0.16s linear infinite alternate; }
-  .speaker { animation: thump 0.5s ease-out infinite; }
-  .running .speaker { animation-duration: 0.25s; }
+  .painted.clouds { animation: sail 80s ease-in-out infinite alternate; }
+  .curtain { animation: billow 4.5s ease-in-out infinite alternate; }
+  .cat { animation: breathe 2.6s ease-in-out infinite alternate; }
 }
 @keyframes wander { 0%, 100% { opacity: 0; transform: translate(0, 0); } 30% { opacity: 1; } 60% { opacity: 0.4; transform: translate(40px, -50px); } 80% { opacity: 1; } }
 @keyframes fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 8%, 90% { opacity: 0.95; } 100% { opacity: 0; transform: translate(-28vw, 105vh) rotate(900deg); } }
@@ -104,7 +114,9 @@
 @keyframes lids { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
 @keyframes meridian { from { transform: scaleX(1.6); } to { transform: scaleX(0.05); } }
 @keyframes thrust { from { transform: scaleX(0.7); } to { transform: scaleX(1.25); } }
-@keyframes thump { 0% { transform: scale(1.06, 0.95); } 60% { transform: scale(1); } }
+@keyframes sail { from { transform: translateX(-4%); } to { transform: translateX(6%); } }
+@keyframes billow { from { transform: skewX(-1deg); } to { transform: skewX(5deg) scaleX(1.12); } }
+@keyframes breathe { to { transform: scale(1.02, 1.06); } }
 
 @media (prefers-reduced-motion: no-preference) {
   .turn { animation: turn 20s linear infinite; }

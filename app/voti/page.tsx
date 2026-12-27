@@ -15,7 +15,10 @@ export default async function VotesPage() {
     <>
       <div className="head">
         <h1>I miei voti</h1>
-        <p>Da 1 a 30: più alto è il voto, più vuoi suonarla. Ogni voto si usa una volta sola.</p>
+        <p>
+          Da 1 a 30: più alto è il voto, più vuoi suonarla. Ogni voto si usa una volta sola. Qui vedi e cambi soltanto i
+          tuoi voti: quelli degli altri restano segreti.
+        </p>
       </div>
       {songs.length ? (
         <Ballot songs={songs} />

@@ -58,8 +58,10 @@ export function Ballot({ songs }: { songs: VotableSong[] }) {
           return (
             <li key={song.id} className={open ? "open" : undefined}>
               <div className="ballot-row">
-                <SongLabel {...song} />
-                <span className="by">{song.addedBy}</span>
+                <div>
+                  <SongLabel {...song} />
+                  <span className="by">Proposta da {song.addedBy}</span>
+                </div>
                 <button
                   type="button"
                   id={`voto-${song.id}`}
@@ -72,7 +74,14 @@ export function Ballot({ songs }: { songs: VotableSong[] }) {
                     setOpenId(open ? null : song.id);
                   }}
                 >
-                  {song.myVote ? <Nixie value={song.myVote} /> : "Vota"}
+                  {song.myVote ? (
+                    <>
+                      <small>Il tuo voto</small>
+                      <Nixie value={song.myVote} />
+                    </>
+                  ) : (
+                    "Vota"
+                  )}
                   <span className="sr">{song.myVote ? `, cambia il voto a ${song.title}` : ` ${song.title}`}</span>
                 </button>
               </div>

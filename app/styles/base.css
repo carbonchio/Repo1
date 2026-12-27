@@ -114,8 +114,9 @@ button.quiet { border-color: transparent; background: none; box-shadow: none; co
 .mister-x button { margin-top: 1rem; }
 .mister-x .error, .mister-x .notice { margin: 1rem 0 0; }
 .mister-x-note { margin-top: 0.75rem; color: var(--soft); }
-.by { display: none; color: var(--soft); }
+.by { display: block; margin-top: 0.15rem; color: var(--soft); font-size: 0.9rem; }
 .vote { min-width: 5rem; }
+.vote small { display: block; margin-bottom: 0.2rem; font-size: 0.75rem; white-space: nowrap; }
 .vote.set { min-height: 3.2rem; padding: 0.2rem 0.6rem; }
 .picker { padding: 0.5rem 0.25rem 1.25rem; }
 .values { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem 0.4rem; justify-items: center; }
@@ -127,8 +128,6 @@ button.quiet { border-color: transparent; background: none; box-shadow: none; co
 .toast { position: fixed; z-index: 5; inset: auto 1rem 1rem; max-width: 32rem; margin: 0 auto; padding: 0.9rem 1.6rem; }
 .toast.bad { font-weight: 700; }
 @media (min-width: 40rem) {
-  .ballot-row { grid-template-columns: 1fr auto auto; }
-  .by { display: block; }
   .values { grid-template-columns: repeat(10, 1fr); }
 }
 

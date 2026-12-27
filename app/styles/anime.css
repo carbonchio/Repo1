@@ -45,6 +45,7 @@
   .bar nav a[aria-current] { background: var(--yellow); }
   .bulb { display: none; }
 
+  .vote.set { border-radius: 16px; }
   .error, .notice { border: 3px solid var(--ink); border-radius: 14px; background: #ffd0d8; font-weight: 800; }
   .notice { background: #cdf7d0; }
 

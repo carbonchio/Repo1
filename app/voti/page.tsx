@@ -4,13 +4,17 @@ import { Ballot } from "@/components/ballot";
 import { MisterX } from "@/components/mister-x";
 import { requireMember } from "@/lib/auth";
 import { getPool } from "@/lib/db";
-import { getMisterX, listVotableSongs } from "@/lib/store";
+import { getMisterX, listRepertoire, listVotableSongs } from "@/lib/store";
 
 export const metadata: Metadata = { title: "I miei voti" };
 
 export default async function VotesPage() {
   const member = await requireMember();
-  const [songs, misterX] = await Promise.all([listVotableSongs(getPool(), member.id), getMisterX(getPool())]);
+  const [songs, misterX, repertoire] = await Promise.all([
+    listVotableSongs(getPool(), member.id),
+    getMisterX(getPool()),
+    listRepertoire(getPool()),
+  ]);
   return (
     <>
       <div className="head">
@@ -27,7 +31,7 @@ export default async function VotesPage() {
           Non c’è ancora nessuna canzone da votare. <Link href="/canzoni">Proponi la prima</Link>.
         </p>
       )}
-      {misterX && <MisterX {...misterX} />}
+      {misterX && <MisterX {...misterX} repertoire={repertoire} />}
     </>
   );
 }

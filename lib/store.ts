@@ -153,3 +153,18 @@ export async function getMisterX(pool: pg.Pool): Promise<MisterXChoices | null> 
 export async function rechooseMisterX(pool: pg.Pool): Promise<void> {
   await pool.query("SELECT mister_x_choose()");
 }
+
+export type RepertoireSong = { genre: string; title: string; artist: string };
+
+/** Le canzoni fra cui Mister X può scegliere, per genere e autore. */
+export async function listRepertoire(pool: pg.Pool): Promise<RepertoireSong[]> {
+  const { rows } = await pool.query(
+    "SELECT genre, title, artist FROM mister_x_repertoire ORDER BY genre, lower(artist), lower(title)",
+  );
+  return rows;
+}
+
+/** Cambia il repertorio di Mister X, senza toccare le canzoni che ha già proposto. Vedi db/migrations/003. */
+export async function renewRepertoire(pool: pg.Pool): Promise<void> {
+  await pool.query("SELECT mister_x_new_repertoire()");
+}

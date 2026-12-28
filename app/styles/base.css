@@ -112,9 +112,15 @@ button.quiet { border-color: transparent; background: none; box-shadow: none; co
 .ballot-row, .mine-list li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; padding: 0.7rem 0.25rem; }
 .mister-x { margin-top: 2rem; }
 .mister-x ol { list-style: none; margin: 1rem 0; padding: 0; }
-.mister-x li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: center; padding: 0.6rem 0.25rem; }
-.mister-x li + li { border-top: 1px solid var(--line); }
+.mister-x ol li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: center; padding: 0.6rem 0.25rem; }
+.mister-x ol li + li { border-top: 1px solid var(--line); }
 .mister-x .error, .mister-x .notice { margin: 1rem 0 0; }
+.repertoire { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.repertoire summary { width: fit-content; min-height: 2.75rem; padding-block: 0.6rem; font-weight: 700; cursor: pointer; }
+.repertoire button { margin-top: 0.75rem; }
+.repertoire h3 { margin: 1.5rem 0 0.5rem; color: var(--panel-heading); font: 400 1.25rem/1.2 var(--display); }
+.repertoire ul { columns: 17rem auto; column-gap: 1.5rem; }
+.repertoire li { padding: 0.2rem 0; break-inside: avoid; }
 .mister-x-note { margin-top: 0.75rem; color: var(--soft); }
 .by { display: block; margin-top: 0.15rem; color: var(--soft); font-size: 0.9rem; }
 .vote { min-width: 5rem; }

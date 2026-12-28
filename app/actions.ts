@@ -4,7 +4,15 @@ import { revalidatePath } from "next/cache";
 import { requireMember } from "@/lib/auth";
 import { getPool } from "@/lib/db";
 import { UserError } from "@/lib/rules";
-import { addSong, getRanking, rechooseMisterX, removeSong, setVote, type RankedSong } from "@/lib/store";
+import {
+  addSong,
+  getRanking,
+  rechooseMisterX,
+  removeSong,
+  renewRepertoire,
+  setVote,
+  type RankedSong,
+} from "@/lib/store";
 import { searchYouTube, type Suggestion } from "@/lib/youtube";
 
 export type Result<T = null> = { ok: true; data: T } | { ok: false; message: string };
@@ -67,6 +75,15 @@ export async function misterXAction(): Promise<Result> {
   await requireMember();
   return attempt(async () => {
     await rechooseMisterX(getPool());
+    revalidatePath("/voti");
+    return null;
+  });
+}
+
+export async function repertoireAction(): Promise<Result> {
+  await requireMember();
+  return attempt(async () => {
+    await renewRepertoire(getPool());
     revalidatePath("/voti");
     return null;
   });

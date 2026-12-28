@@ -6,9 +6,11 @@ import {
   addSong,
   getMisterX,
   getRanking,
+  listRepertoire,
   listVotableSongs,
   rechooseMisterX,
   removeSong,
+  renewRepertoire,
   setVote,
   upsertUser,
 } from "../lib/store";
@@ -25,6 +27,7 @@ beforeEach(async () => {
   anna = await upsertUser(pool, "anna@example.com", "Anna");
   await addSong(pool, anna, { title: "Enter Sandman", artist: "METALLICA", videoId: null });
   await pool.query(await sql("002_mister_x.sql"));
+  await pool.query(await sql("003_mister_x_archive.sql"));
 });
 afterAll(async () => {
   await pool.query(`DROP SCHEMA IF EXISTS ${schema} CASCADE`);
@@ -80,8 +83,26 @@ test("con un click cambia tutte le sue canzoni e rifà i voti, anche più volte 
   expect((await listVotableSongs(pool, anna)).some((s) => s.addedBy === "Anna")).toBe(true);
 });
 
-test("il repertorio ha almeno 200 brani, senza doppioni", async () => {
-  const { rows } = await pool.query("SELECT lower(title) || '|' || lower(artist) AS song FROM mister_x_repertoire");
-  expect(rows.length).toBeGreaterThanOrEqual(200);
-  expect(new Set(rows.map((r) => r.song)).size).toBe(rows.length);
+test("il repertorio si rigenera senza toccare canzoni proposte e voti", async () => {
+  const key = (s: { title: string; artist: string }) => `${s.title}|${s.artist}`.toLowerCase();
+  const { rows: archive } = await pool.query("SELECT title, artist FROM mister_x_archive");
+  expect(new Set(archive.map(key)).size).toBe(archive.length);
+
+  const proposed = await listVotableSongs(pool, await misterX());
+  await renewRepertoire(pool);
+  const first = await listRepertoire(pool);
+  await renewRepertoire(pool);
+  const second = await listRepertoire(pool);
+  expect(first).toHaveLength(220);
+  expect(second).toHaveLength(220);
+  const old = new Set(first.map(key));
+  expect(second.filter((song) => old.has(key(song)))).toEqual([]);
+  expect(await listVotableSongs(pool, await misterX())).toEqual(proposed);
+
+  // Le prossime scelte vengono dal nuovo elenco.
+  await rechooseMisterX(pool);
+  const his = (await listVotableSongs(pool, anna)).filter((s) => s.addedBy === "Mister X");
+  expect(his).toHaveLength(7);
+  const current = new Set(second.map(key));
+  expect(his.every((song) => current.has(key(song)))).toBe(true);
 });
